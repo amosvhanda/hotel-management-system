@@ -56,8 +56,13 @@ echo "==> Migrate + optimize"
 docker compose exec -T app bash deploy/docker-after-deploy.sh
 
 # Host-side belt-and-suspenders: keep mounted ./storage owned by www-data (uid 33).
-if [ "$(id -u)" = "0" ] && [ -d storage ]; then
-  chown -R 33:33 storage || true
+# Deploy user is rarely root, so prefer sudo when available.
+if [ -d storage ]; then
+  if [ "$(id -u)" = "0" ]; then
+    chown -R 33:33 storage || true
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo chown -R 33:33 storage || true
+  fi
 fi
 
 echo "==> Checking the queue worker is running"

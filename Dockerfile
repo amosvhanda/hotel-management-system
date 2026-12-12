@@ -54,15 +54,12 @@ WORKDIR /var/www/html
 COPY --from=vendor /app /var/www/html
 COPY --from=assets /app/public/build /var/www/html/public/build
 
-# PHP-FPM runs as www-data; macOS umask can bake 600 files into the image.
-RUN find /var/www/html -type d -exec chmod 755 {} + \
-    && find /var/www/html -type f -exec chmod 644 {} + \
-    && chmod +x /usr/local/bin/app-entrypoint.sh
-
 # Images shipped in git. public/upload is a persistent volume in production, so
 # the entrypoint copies any of these that are missing into it (never overwrites).
 RUN cp -a public/upload /var/www/upload-seed
 
+# Keep storage/bootstrap writable for www-data. Avoid chmod 644 on every file —
+# that strips execute bits from vendor bins and can confuse later mounts.
 RUN mkdir -p \
         storage/framework/cache/data \
         storage/framework/sessions \
@@ -71,7 +68,9 @@ RUN mkdir -p \
         storage/logs \
         bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R ug+rwx storage bootstrap/cache
+    && chmod -R ug+rwx storage bootstrap/cache \
+    && chmod +x /usr/local/bin/app-entrypoint.sh \
+    && find vendor/bin -type f -exec chmod a+x {} + 2>/dev/null || true
 
 ENTRYPOINT ["/usr/local/bin/app-entrypoint.sh"]
 CMD ["php-fpm"]

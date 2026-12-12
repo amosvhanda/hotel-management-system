@@ -78,6 +78,10 @@ reload_fpm() {
 }
 reload_fpm
 
+# queue:restart / artisan up can leave root-owned cache/log files — fix again
+# before the public site takes traffic (otherwise pages 500 ~1 minute later).
+fix_storage
+
 smoke() {
   su -s /bin/sh www-data -c "php deploy/smoke.php"
 }
