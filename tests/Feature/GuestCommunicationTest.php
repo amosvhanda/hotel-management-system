@@ -132,7 +132,7 @@ class GuestCommunicationTest extends TestCase
         $admin = $this->superAdmin();
         $booking = $this->makeBooking($this->makeRoom(1), User::factory()->create(), $this->date(5), $this->date(7), ['phone' => '0782 345 678']);
 
-        $this->get('/')->assertOk()->assertSee('https://wa.me/263771234567', false)->assertSee('Chat on WhatsApp');
+        $this->get('/')->assertOk()->assertSee('https://wa.me/263771234567', false)->assertSee('WhatsApp');
         $this->actingAs($admin)->get(route('edit_booking', $booking->id))->assertSee('https://wa.me/263782345678', false);
     }
 

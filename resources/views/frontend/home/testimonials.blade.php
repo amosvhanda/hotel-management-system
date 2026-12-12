@@ -14,7 +14,7 @@
         </div>
         <div class="hms-quotes">
             <figure class="hms-quotes__photo">
-                <img src="{{ asset('frontend/assets/img/hotel/lobby.jpg') }}" alt="The hotel lobby">
+                <img src="{{ asset('frontend/assets/img/hotel/lobby.webp') }}" alt="The hotel lobby" loading="lazy" decoding="async" width="1400" height="788">
             </figure>
             <div class="hms-quotes__list">
                 @foreach ($testimonial as $item)

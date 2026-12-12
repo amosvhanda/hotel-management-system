@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Small-screen layer (loaded last). Breakpoints follow the theme:
+   narrow < 768px · medium 768–991px (phone menu) · wide ≥ 992px.
+   Goals: no sideways scrolling, 44px tap targets, content before chrome.
+   ========================================================================== */
+
+/* ---- Hero facts: icon beside its text, not above it ---- */
+.hms-hero__facts li { display: flex; align-items: flex-start; gap: 8px; }
+.hms-hero__facts li i { flex: 0 0 auto; margin-top: 3px; }
+
+/* ---- Long words never push the page sideways (emails, addresses) ---- */
+a[href^="mailto:"], .hms-reach strong, .hms-reach span, .footer-top a, .footer-top p, .hms-contact__grid { overflow-wrap: anywhere; }
+.hms-contact__grid > *, .hms-reach { min-width: 0; }
+.hms-reach small { font-size: 12px; }
+
+/* ---- Account links live in the phone menu only ---- */
+.main-nav .hms-nav-account { display: none !important; }
+
+/* Beat late-loading theme CSS (meanmenu / theme-dark) that paints the bar black */
+.main-nav,
+.sticky-nav .main-nav {
+    background: var(--hms-paper, #f4f3ec) !important;
+}
+.main-nav nav .navbar-nav .nav-item > a.nav-link {
+    color: var(--hms-nav, #15201a) !important;
+    text-transform: none !important;
+}
+
+/* ---- Room-page "Book" bar + filters toggle: phones only ---- */
+.hms-book-bar, .hms-filters-toggle { display: none; }
+#book { scroll-margin-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ==========================================================================
+   Medium and below (< 992px): phone menu
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    /* Top bar: no tagline, one tidy row */
+    .top-header { padding: 0 !important; }
+    .top-header .hms-tb-tagline { display: none; }
+    .top-header .header-right ul { flex-wrap: nowrap; justify-content: flex-end; gap: 0 20px; min-height: 44px; }
+    .top-header .header-right ul li { gap: 6px !important; align-items: center !important; }
+    .top-header .header-right ul li i { position: static !important; top: 0 !important; margin: 0 !important; font-size: 16px; display: inline-flex; align-self: center; line-height: 1; }
+    .top-header .header-right ul li a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; padding: 0 !important; white-space: nowrap; font-size: 13px; }
+
+    /* Menu opens as a panel over the page (it was drawn underneath the hero). */
+    .navbar-area { position: relative; z-index: 1030; }
+    .mean-container .mean-nav {
+        position: absolute; left: 0; right: 0; top: 56px; margin-top: 0 !important;
+        max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+        z-index: 1050; box-shadow: 0 18px 32px rgba(21, 32, 26, .14);
+    }
+    .mean-container .mean-nav > ul { height: auto !important; max-height: none !important; overflow: visible !important; }
+    .mean-container .mean-nav ul li { position: relative; float: none !important; width: 100% !important; }
+    .mean-container .mean-nav ul li a { float: none !important; display: block; font-size: 20px !important; padding: 14px 64px 14px 20px !important; width: 100% !important; min-height: 52px; box-sizing: border-box; }
+    .mean-container .mean-nav ul li li a { font-size: 16px !important; padding-left: 36px !important; }
+    /* "+" expands sub-menu: a 56px square on the right, not the whole row */
+    .mean-container .mean-nav ul li a.mean-expand {
+        width: 56px !important; height: 52px !important; padding: 0 !important; margin: 0 !important; top: 0 !important; right: 0 !important;
+        display: flex !important; align-items: center; justify-content: center; font-size: 22px !important; min-height: 0;
+    }
+    .mean-container .mean-nav ul li.hms-nav-account a { font-family: var(--hms-text) !important; font-size: 17px !important; color: var(--hms-muted) !important; }
+    .mean-container .mean-nav .nav-item-btn { padding: 16px 20px 20px; box-sizing: border-box; }
+    .mean-container .mean-nav .nav-item-btn .default-btn { display: block; width: 100% !important; margin: 0 !important; box-sizing: border-box; padding: 14px !important; font-size: 16px !important; border-top: 0 !important; color: #fff !important; text-align: center; }
+    .mean-container a.meanmenu-reveal { min-width: 44px; min-height: 44px; }
+}
+
+/* ==========================================================================
+   Narrow (< 768px): phones
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .container { padding-left: 16px; padding-right: 16px; }
+    .row.g-5, .row.g-4 { --bs-gutter-x: 1.5rem; }
+
+    /* Top bar: call on the left, account on the right; address + register are in the menu */
+    .top-header .hms-tb-address, .top-header .hms-tb-secondary { display: none !important; }
+    .top-header .header-right ul { justify-content: space-between; }
+    .top-header .hms-tb-phone { margin-right: auto !important; }
+
+    /* Less empty space between the page title and content */
+    .hms-page-head { padding: 28px 0 4px !important; }
+    .hms-page-head h1 { font-size: clamp(32px, 9vw, 44px) !important; line-height: 1.1; }
+    .hms-page-head--booking { padding: 24px 0 0 !important; }
+    .pt-100 { padding-top: 32px !important; }
+    .pb-100 { padding-bottom: 40px !important; }
+    .pb-70 { padding-bottom: 24px !important; }
+    .ptb-100 { padding-top: 40px !important; padding-bottom: 40px !important; }
+
+    /* Rooms: filters collapse behind one button so rooms show first */
+    .hms-filters-toggle {
+        display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin: 0 0 16px;
+        padding: 10px 16px; border: 1px solid var(--hms-line); border-radius: 10px; background: var(--hms-card, #fbfbf6);
+        color: var(--hms-ink); font-weight: 600; font-size: 15px; text-align: left;
+    }
+    .hms-filters-toggle i { font-size: 20px; color: var(--hms-leaf, #2f6b47); }
+    .hms-filters-toggle__count { background: var(--hms-forest); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+    .hms-filters-toggle__results { margin-left: auto; font-weight: 500; color: var(--hms-muted); font-size: 14px; }
+    .hms-filters-js .hms-filters:not(.is-open) { display: none; }
+    .hms-chip span { padding: 11px 16px; }
+
+    /* Room page: sticky price + book button */
+    .hms-book-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 998;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--hms-paper);
+        border-top: 1px solid var(--hms-line); box-shadow: 0 -8px 20px rgba(21, 32, 26, .08);
+    }
+    .hms-book-bar strong { font-size: 20px; color: var(--hms-ink); }
+    .hms-book-bar span { color: var(--hms-muted); font-size: 14px; }
+    .hms-book-bar .default-btn { padding: 12px 20px !important; min-height: 44px; white-space: nowrap; }
+    body:has(.hms-book-bar) { padding-bottom: 76px; }
+    body:has(.hms-book-bar) .hms-wa-float { bottom: 88px; }
+
+    /* My bookings: each booking becomes a card */
+    .table-responsive:has(.hms-table--cards) { overflow: visible; }
+    .hms-table--cards thead { display: none; }
+    .hms-table--cards, .hms-table--cards tbody { display: block; width: 100%; }
+    .hms-table--cards tr {
+        display: block; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--hms-line);
+        border-radius: 10px; background: var(--hms-card, #fbfbf6);
+    }
+    .hms-table--cards td { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 7px 0 !important; border: 0 !important; text-align: right; }
+    .hms-table--cards td::before { content: attr(data-label); flex: 0 0 auto; font-weight: 600; font-size: 13px; color: var(--hms-muted); text-align: left; }
+    .hms-table--cards td.hms-td-actions { flex-wrap: wrap; justify-content: flex-start; gap: 8px; padding-top: 12px !important; border-top: 1px solid var(--hms-line) !important; margin-top: 6px; white-space: normal !important; }
+    .hms-table--cards td.hms-td-actions::before { content: none; }
+    .hms-table--cards td.hms-td-actions .btn, .hms-table--cards td.hms-td-actions form { min-height: 44px; display: inline-flex; align-items: center; }
+
+    /* Keep the WhatsApp button off the copyright line */
+    .copy-right-area { padding-bottom: 84px !important; }
+}

@@ -9,13 +9,13 @@
         <p class="hms-kicker">{{ $site->home('hero_kicker') ?: $site->name }}</p>
         <h1>{{ $site->home('hero_title') }}</h1>
         <p>{{ $site->home('hero_text') }}</p>
-        @if ($site->address || $site->phone)
+        @if ($site->address || $site->hasPublicPhone())
             <ul class="hms-hero__facts">
                 @if ($site->address)
                     <li><i class="bx bx-map-pin"></i><a href="{{ route('contact.us') }}">{{ $site->address }}</a></li>
                 @endif
-                @if ($site->phone)
-                    <li><i class="bx bx-phone-call"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $site->phone) }}">{{ $site->phone }}</a></li>
+                @if ($site->hasPublicPhone())
+                    <li><i class="bx bx-phone-call"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $site->publicPhone()) }}">{{ $site->publicPhone() }}</a></li>
                 @endif
             </ul>
         @endif
@@ -60,7 +60,7 @@
         <div class="hms-moments__grid">
             @foreach ($moments as $moment)
                 <figure>
-                    <img src="{{ asset($moment->photo_name) }}" alt="{{ $moment->caption ?: $site->name }}">
+                    <img src="{{ asset($moment->photo_name) }}" alt="{{ $moment->caption ?: $site->name }}" loading="lazy" decoding="async" width="1400" height="933">
                     @if ($moment->caption)
                         <figcaption>{{ $moment->caption }}</figcaption>
                     @endif

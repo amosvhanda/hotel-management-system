@@ -71,6 +71,13 @@
                             <a href="{{ route('contact.us') }}" class="nav-link {{ $active('contact.us') }}">Contact</a>
                         </li>
 
+                        @auth
+                            <li class="nav-item hms-nav-account"><a href="{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : route('user.booking') }}" class="nav-link">{{ Auth::user()->role === 'admin' ? 'Admin' : 'My bookings' }}</a></li>
+                            <li class="nav-item hms-nav-account"><a href="{{ Auth::user()->role === 'admin' ? route('admin.logout') : route('user.logout') }}" class="nav-link">Log out</a></li>
+                        @else
+                            <li class="nav-item hms-nav-account"><a href="{{ route('login') }}" class="nav-link">Log in</a></li>
+                            <li class="nav-item hms-nav-account"><a href="{{ route('register') }}" class="nav-link">Create account</a></li>
+                        @endauth
                         <li class="nav-item-btn">
                             <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Book Now</a>
                         </li>

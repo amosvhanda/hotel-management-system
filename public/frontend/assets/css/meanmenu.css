@@ -138,12 +138,10 @@
 .mobile-nav.mean-container .mean-nav ul li a.active {
     color: #FF2D55;
 }
+/* Desktop chrome colours come from hms-premium.css — do not force black here. */
 .main-nav {
-    background: #000;
     top: 0;
     left: 0;
-    padding-top: 15px;
-    padding-bottom: 15px;
     width: 100%;
     z-index: 999;
     height: auto;
@@ -169,8 +167,6 @@
 .main-nav nav .navbar-nav .nav-item a {
     font-weight: 500;
     font-size: 16px;
-    text-transform: uppercase;
-    color: #ffffff;
     padding-left: 0;
     padding-right: 0;
     padding-top: 0;
@@ -178,18 +174,9 @@
     margin-left: 15px;
     margin-right: 15px;
 }
-.main-nav nav .navbar-nav .nav-item a:hover, 
-.main-nav nav .navbar-nav .nav-item a:focus, 
-.main-nav nav .navbar-nav .nav-item a.active {
-    color: #FF2D55;
-}
-.main-nav nav .navbar-nav .nav-item:hover a {
-    color: #FF2D55;
-}
 .main-nav nav .navbar-nav .nav-item .dropdown-menu {
     -webkit-box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.05);
             box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.05);
-    background: #0d1028;
     position: absolute;
     top: 80px;
     left: 0;
@@ -216,12 +203,6 @@
     padding: 9px 15px;
     margin: 0;
     display: block;
-    color: #ffffff;
-}
-.main-nav nav .navbar-nav .nav-item .dropdown-menu li a:hover, 
-.main-nav nav .navbar-nav .nav-item .dropdown-menu li a:focus, 
-.main-nav nav .navbar-nav .nav-item .dropdown-menu li a.active {
-    color: #FF2D55;
 }
 .main-nav nav .navbar-nav .nav-item .dropdown-menu li .dropdown-menu {
     position: absolute;

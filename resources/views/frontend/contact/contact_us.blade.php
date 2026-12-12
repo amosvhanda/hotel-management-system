@@ -3,12 +3,10 @@
 
 @php
     $site = App\Models\SiteSetting::current();
-    $phoneHref = $site->phone ? preg_replace('/[^0-9+]/', '', $site->phone) : null;
-    $waDigits = preg_replace('/\D+/', '', (string) $site->phone);
-    if (str_starts_with($waDigits, '0')) {
-        $waDigits = '263' . substr($waDigits, 1);
-    }
-    $whatsapp = $waDigits !== ''
+    $publicPhone = $site->publicPhone();
+    $phoneHref = $publicPhone ? preg_replace('/[^0-9+]/', '', $publicPhone) : null;
+    $waDigits = $site->whatsappDigits();
+    $whatsapp = $waDigits
         ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode('Hello, I would like to ask about a stay at ' . $site->name . '.')
         : null;
     $mapQuery = $site->address ?: 'Harare, Zimbabwe';
@@ -35,7 +33,7 @@
                         <i class="bx bx-phone-call" aria-hidden="true"></i>
                         <span>
                             <small>Call the desk</small>
-                            <strong>{{ $site->phone }}</strong>
+                            <strong>{{ $publicPhone }}</strong>
                         </span>
                     </a>
                 @endif
@@ -146,7 +144,7 @@
                 src="https://maps.google.com/maps?q={{ rawurlencode($mapQuery) }}&z=16&output=embed"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <div class="hms-visit__photo" style="background-image:url('{{ asset('frontend/assets/img/hotel/lobby.jpg') }}')">
+            <div class="hms-visit__photo" style="background-image:url('{{ asset('frontend/assets/img/hotel/lobby.webp') }}')">
                 <div class="hms-visit__caption">
                     <small>The hotel</small>
                     <strong>{{ $site->address ?: $site->name }}</strong>

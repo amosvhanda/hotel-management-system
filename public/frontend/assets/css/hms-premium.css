@@ -102,11 +102,17 @@ html.theme-dark .top-header .hms-topline {
 html.theme-dark .top-header .header-right ul li i { color: var(--hms-sand) !important; }
 
 /* ---------- Navigation ---------- */
-.main-nav { background: var(--hms-paper); border-bottom: 1px solid var(--hms-line); box-shadow: none; }
+.main-nav,
+.sticky-nav .main-nav {
+    background: var(--hms-paper) !important;
+    border-bottom: 1px solid var(--hms-line);
+    box-shadow: none;
+}
 .main-nav nav .navbar-nav .nav-item a {
     font-size: 15px;
     font-weight: 500;
     color: var(--hms-nav) !important;
+    text-transform: none !important;
     position: relative;
 }
 .main-nav nav .navbar-nav .nav-item > a.nav-link::after {
@@ -181,19 +187,21 @@ html.theme-dark .btn-bg-three { background-color: #2f5d3f !important; }
 
 /* ---------- Hero: the one bold moment ---------- */
 .hms-hero {
-    min-height: min(860px, calc(100vh - 110px));
-    padding: 72px 0 40px;
+    min-height: min(820px, calc(100vh - 100px));
+    padding: 64px 0 36px;
     justify-content: flex-end;
 }
 .hms-hero__media {
-    background-position: center 62%;
-    transform: scale(1.04);
-    animation: hms-settle 2.4s var(--hms-ease) both;
+    background-position: center 42%;
+    background-size: cover;
+    transform: none;
+    animation: none;
+    filter: saturate(1.05) contrast(1.04);
 }
 .hms-hero__veil {
     background:
-        linear-gradient(90deg, rgba(14, 26, 19, .86) 0%, rgba(14, 26, 19, .58) 38%, rgba(14, 26, 19, .08) 74%),
-        linear-gradient(180deg, rgba(14, 26, 19, 0) 55%, rgba(14, 26, 19, .62) 100%);
+        linear-gradient(105deg, rgba(10, 18, 14, .72) 0%, rgba(10, 18, 14, .42) 46%, rgba(10, 18, 14, .12) 72%),
+        linear-gradient(180deg, rgba(10, 18, 14, .18) 0%, rgba(10, 18, 14, .08) 40%, rgba(10, 18, 14, .58) 100%);
 }
 .hms-hero__copy { max-width: 800px; margin-bottom: 44px; }
 .hms-hero__copy h1 {
@@ -879,8 +887,9 @@ html.theme-dark .hms-reason span { color: var(--hms-ink); }
 @media (max-width: 991px) { .hms-topline { display: none; } }
 
 /* Main bar */
-.main-nav {
-    background: var(--hms-paper);
+.main-nav,
+.sticky-nav .main-nav {
+    background: var(--hms-paper) !important;
     border-bottom: 1px solid var(--hms-line);
     transition: box-shadow .3s var(--hms-ease), background-color .3s var(--hms-ease);
 }

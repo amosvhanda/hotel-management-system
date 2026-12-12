@@ -6,7 +6,7 @@
     </div>
 @else
     <div class="table-responsive">
-        <table class="hms-table">
+        <table class="hms-table hms-table--cards">
             <thead>
                 <tr>
                     <th>Booking</th>
@@ -20,12 +20,12 @@
             <tbody>
                 @foreach ($bookings as $item)
                     <tr>
-                        <td><strong>#{{ $item->code }}</strong><br><small class="text-muted">{{ $item->created_at?->format('d M Y') }}</small></td>
-                        <td>{{ $item->room->type->name ?? 'Room' }}<br><small class="text-muted">{{ $item->number_of_rooms }} room(s) · {{ $item->persion }} guest(s)</small></td>
-                        <td>{{ \Carbon\Carbon::parse($item->check_in)->format('d M') }} – {{ \Carbon\Carbon::parse($item->check_out)->format('d M Y') }}<br><small class="text-muted">{{ $item->total_night }} night(s)</small></td>
-                        <td><strong>{{ \App\Models\SiteSetting::current()->formatMoney($item->total_price, 2) }}</strong></td>
-                        <td>@include('frontend.dashboard._booking_badges')</td>
-                        <td class="text-end text-nowrap">
+                        <td data-label="Booking"><strong>#{{ $item->code }}</strong><br><small class="text-muted">{{ $item->created_at?->format('d M Y') }}</small></td>
+                        <td data-label="Room">{{ $item->room->type->name ?? 'Room' }}<br><small class="text-muted">{{ $item->number_of_rooms }} room(s) · {{ $item->persion }} guest(s)</small></td>
+                        <td data-label="Stay">{{ \Carbon\Carbon::parse($item->check_in)->format('d M') }} – {{ \Carbon\Carbon::parse($item->check_out)->format('d M Y') }}<br><small class="text-muted">{{ $item->total_night }} night(s)</small></td>
+                        <td data-label="Total"><strong>{{ \App\Models\SiteSetting::current()->formatMoney($item->total_price, 2) }}</strong></td>
+                        <td data-label="Status">@include('frontend.dashboard._booking_badges')</td>
+                        <td class="text-end text-nowrap hms-td-actions">
                             @if ($item->paynow_poll_url && (int) $item->payment_status !== 1 && ! in_array(strtolower((string) $item->paynow_status), ['cancelled', 'failed']))
                                 <a href="{{ route('paynow.return', $item->id) }}" class="btn btn-sm btn-outline-secondary">Check payment</a>
                             @endif

@@ -60,7 +60,7 @@ class ZimbabweDemoSeeder extends Seeder
             'tagline'          => 'Your Peaceful Stay in the Heart of Harare',
             'site_description' => 'Mopane Heights Hotel is a modern city hotel in Harare with comfortable rooms, a restaurant serving local and international dishes, free Wi-Fi and easy online booking — pay with Paynow, EcoCash, or in cash when you arrive.',
             'address'          => '45 Samora Machel Avenue, Harare, Zimbabwe',
-            'phone'            => '+263 77 000 0000',
+            'phone'            => null,
             'email'            => 'reservations@' . config('app.domain'),
             'meta_title'       => 'Mopane Heights Hotel | Book a Hotel Room in Harare',
             'meta_description' => 'Book comfortable rooms in central Harare. Free Wi-Fi, restaurant, airport transfers. Pay with Paynow, EcoCash or in cash on arrival.',

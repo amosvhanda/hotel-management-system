@@ -15,7 +15,7 @@ class SettingsSeeder extends Seeder
                 'site_name'        => config('app.name', 'Hotel'),
                 'tagline'          => 'Comfortable rooms and warm hospitality',
                 'site_description' => 'Comfortable, well-kept rooms, friendly staff and simple online booking.',
-                'phone'            => '+263 77 000 0000',
+                'phone'            => null,
                 'email'            => 'reservations@' . config('app.domain'),
                 'address'          => 'Harare, Zimbabwe',
                 'copyright'        => '© ' . date('Y') . ' ' . config('app.name', 'Hotel') . '. All rights reserved.',

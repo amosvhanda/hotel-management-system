@@ -369,10 +369,11 @@
         $(".newsletter-form").ajaxChimp({ url: MAILCHIMP_URL, callback: callbackFunction });
     }
 
-    // Preloader JS
-    jQuery(window).on('load',function(){
-        jQuery(".preloader").fadeOut(500);
+    // Preloader: hide on DOM ready (do not wait for every image — that made the site feel stuck)
+    jQuery(function(){
+        jQuery(".preloader").fadeOut(200);
     });
+    setTimeout(function(){ jQuery(".preloader").hide(); }, 1200);
 
 })(jQuery);
 

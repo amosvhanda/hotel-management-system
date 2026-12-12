@@ -9,6 +9,13 @@
     $filtered = $filters['persion'] > ($showDates ? 0 : 1) || $filters['bed'] !== '' || $filters['view'] !== ''
         || count($filters['facility']) > 0 || $filters['sort'] !== '' || $filters['max_price'] < $bounds['max'] || $checkIn !== '';
 @endphp
+@php($activeCount = ($filters['persion'] > ($showDates ? 0 : 1)) + ($filters['bed'] !== '') + ($filters['view'] !== '') + count($filters['facility']) + ($filters['max_price'] < $bounds['max']) + ($filters['sort'] !== ''))
+<button type="button" class="hms-filters-toggle" aria-controls="hmsFilters" aria-expanded="false">
+    <i class="bx bx-slider-alt" aria-hidden="true"></i>
+    <span>{{ $showDates ? 'Dates & filters' : 'Filter & sort' }}</span>
+    @if ($activeCount)<span class="hms-filters-toggle__count">{{ $activeCount }}</span>@endif
+    <span class="hms-filters-toggle__results">{{ $count }} {{ $count === 1 ? 'room' : 'rooms' }}</span>
+</button>
 <form class="hms-filters" id="hmsFilters" method="get" action="{{ $action }}#results" aria-label="Filter rooms"
       data-money-sample="{{ $site->formatMoney(1000) }}">
 
@@ -104,3 +111,17 @@
         </div>
     </div>
 </form>
+<script>
+    (function () {
+        var btn = document.querySelector('.hms-filters-toggle');
+        var form = document.getElementById('hmsFilters');
+        if (!btn || !form) return;
+        // Phones start collapsed so the rooms are visible straight away.
+        document.documentElement.classList.add('hms-filters-js');
+        btn.addEventListener('click', function () {
+            var open = form.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) { var f = form.querySelector('input,select,button'); if (f) f.focus({preventScroll: true}); }
+        });
+    })();
+</script>

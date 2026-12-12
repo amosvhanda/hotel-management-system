@@ -34,10 +34,10 @@
                                     <a href="{{ route('contact.us') }}">{{ $setting->address }}</a>
                                 </li>
                             @endif
-                            @if ($setting->phone)
+                            @if ($setting->hasPublicPhone())
                                 <li>
                                     <i class='bx bx-phone-call'></i>
-                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting->phone) }}">{{ $setting->phone }}</a>
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting->publicPhone()) }}">{{ $setting->publicPhone() }}</a>
                                 </li>
                             @endif
                             @if ($setting->email)

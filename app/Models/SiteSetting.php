@@ -274,10 +274,36 @@ class SiteSetting extends Model
         return asset(self::DEFAULT_FAVICON);
     }
 
+    /** True when the stored phone looks like a real guest-facing number (not demo zeros). */
+    public function hasPublicPhone(): bool
+    {
+        return $this->publicPhone() !== null;
+    }
+
+    /** Guest-facing phone, or null when the value is empty / a placeholder like +263 77 000 0000. */
+    public function publicPhone(): ?string
+    {
+        $phone = trim((string) $this->phone);
+        if ($phone === '') {
+            return null;
+        }
+        $digits = preg_replace('/\D+/', '', $phone) ?? '';
+        if ($digits === '' || preg_match('/0{5,}/', $digits)) {
+            return null;
+        }
+
+        return $phone;
+    }
+
     /** WhatsApp number in international form for wa.me links, e.g. 263771234567 (falls back to the phone). */
     public function whatsappDigits(): ?string
     {
-        return \App\Support\Phone::international($this->whatsapp_number ?: $this->phone);
+        $raw = trim((string) ($this->whatsapp_number ?: $this->publicPhone()));
+        if ($raw === '') {
+            return null;
+        }
+
+        return \App\Support\Phone::international($raw);
     }
 
     public function getCopyrightTextAttribute(): string
@@ -319,7 +345,18 @@ class SiteSetting extends Model
     {
         $path = data_get($this->homepage, 'hero_image');
         if ($path && is_file(public_path($path))) {
+            $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $path);
+            if ($webp && $webp !== $path && is_file(public_path($webp))) {
+                return asset($webp);
+            }
+
             return asset($path);
+        }
+
+        foreach (['frontend/assets/img/hotel/facade.webp', 'frontend/assets/img/hotel/facade.jpg'] as $fallback) {
+            if (is_file(public_path($fallback))) {
+                return asset($fallback);
+            }
         }
 
         return asset('frontend/assets/img/hotel/facade.jpg');

@@ -27,7 +27,7 @@
 <div class="room-details-area pt-100 pb-70">
     <div class="container">
         <div class="row">
-            <div class="col-lg-4">
+            <div class="col-lg-4 order-2 order-lg-1" id="book">
                 <div class="room-details-side">
                     <div class="side-bar-form">
                         <h3>Check these dates</h3>
@@ -72,7 +72,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-8">
+            <div class="col-lg-8 order-1 order-lg-2">
                 <div class="room-details-article">
                     
                     <div class="room-details-slider owl-carousel owl-theme">
@@ -131,6 +131,13 @@
     </div>
 </div>
 <!-- Room Details Area End -->
+
+
+{{-- Phones: price + jump to the booking form, always in reach --}}
+<div class="hms-book-bar" role="region" aria-label="Book this room">
+    <div><strong>{{ App\Models\SiteSetting::current()->formatMoney($roomdetails->price, 0) }}</strong> <span>/ night</span></div>
+    <a href="#book" class="default-btn btn-bg-one border-radius-5">Check dates</a>
+</div>
 
 <!-- Room Details Other -->
 <div class="room-details-other pb-70">
