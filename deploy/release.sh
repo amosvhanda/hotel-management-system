@@ -66,23 +66,34 @@ if [ -d storage ]; then
 fi
 
 echo "==> Checking the queue worker is running"
-# Give the recreated worker a moment to pass its start command.
+queue_running() {
+  # Prefer a state check that works across Compose versions.
+  local state
+  state="$(docker compose ps --format '{{.Name}} {{.State}}' 2>/dev/null | awk '/hotel-queue|queue/ {print $2; exit}')"
+  case "${state}" in
+    running|Running) return 0 ;;
+  esac
+  docker compose ps -q queue 2>/dev/null | grep -q . && \
+    docker inspect --format '{{.State.Running}}' "$(docker compose ps -q queue)" 2>/dev/null | grep -qi true
+}
 ok_queue=0
-for i in $(seq 1 15); do
-  if docker compose ps queue --status running --quiet 2>/dev/null | grep -q .; then
+for i in $(seq 1 20); do
+  if queue_running; then
     ok_queue=1
     break
   fi
   sleep 2
 done
 if [ "$ok_queue" -ne 1 ]; then
-  echo "Queue worker is not running:" >&2
+  echo "Queue worker is not running — restarting:" >&2
   docker compose logs --tail=40 queue >&2 || true
-  docker compose up -d queue || true
-  sleep 5
-  docker compose ps queue --status running --quiet 2>/dev/null | grep -q . || {
-    echo "WARNING: queue worker still down — site is up; emails may delay." >&2
-  }
+  docker compose up -d --no-deps queue || true
+  sleep 8
+  if queue_running; then
+    echo "Queue worker is running after restart."
+  else
+    echo "WARNING: queue worker still down — public site is up; emails may delay." >&2
+  fi
 fi
 
 echo "==> Removing unused dangling images (keeps running images)"

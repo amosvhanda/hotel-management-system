@@ -171,7 +171,8 @@ services:
       app:
         condition: service_healthy
     entrypoint: ["/usr/local/bin/app-entrypoint.sh"]
-    command: ["sh", "-c", "su -s /bin/sh www-data -c 'php artisan queue:work --sleep=3 --tries=3 --backoff=60 --max-time=3600'"]
+    # Loop like the scheduler so a single worker exit never leaves the service "Exited".
+    command: ["sh", "-c", "while true; do su -s /bin/sh www-data -c 'php artisan queue:work --sleep=3 --tries=3 --backoff=60 --max-time=3600' || true; sleep 2; done"]
     networks:
       - hotel
     mem_limit: 256m
