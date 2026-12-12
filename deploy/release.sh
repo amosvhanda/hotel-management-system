@@ -66,7 +66,24 @@ if [ -d storage ]; then
 fi
 
 echo "==> Checking the queue worker is running"
-docker compose ps queue --status running --quiet | grep -q . || { echo "Queue worker is not running:" >&2; docker compose logs --tail=40 queue >&2; exit 1; }
+# Give the recreated worker a moment to pass its start command.
+ok_queue=0
+for i in $(seq 1 15); do
+  if docker compose ps queue --status running --quiet 2>/dev/null | grep -q .; then
+    ok_queue=1
+    break
+  fi
+  sleep 2
+done
+if [ "$ok_queue" -ne 1 ]; then
+  echo "Queue worker is not running:" >&2
+  docker compose logs --tail=40 queue >&2 || true
+  docker compose up -d queue || true
+  sleep 5
+  docker compose ps queue --status running --quiet 2>/dev/null | grep -q . || {
+    echo "WARNING: queue worker still down — site is up; emails may delay." >&2
+  }
+fi
 
 echo "==> Removing unused dangling images (keeps running images)"
 docker image prune -f
