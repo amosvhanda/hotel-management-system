@@ -79,6 +79,72 @@ h1, h2, h3, h4,
     font-family: var(--hms-text) !important;
 }
 
+/* ---------- Demo access strip (visible site-wide — this is a live demo) ---------- */
+.hms-demo-banner {
+    background: #ecebdf;
+    border-bottom: 1px solid var(--hms-line);
+    color: var(--hms-ink);
+    font-family: var(--hms-text);
+}
+.hms-demo-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding: 10px 0;
+}
+.hms-demo-banner__label {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--hms-muted);
+}
+.hms-demo-banner__label strong { color: var(--hms-canopy); font-weight: 600; }
+.hms-demo-banner__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+.hms-demo-banner__list li {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 13px;
+}
+.hms-demo-banner__list span {
+    font-weight: 600;
+    color: var(--hms-ink);
+    min-width: 3.2rem;
+}
+.hms-demo-banner__list code {
+    font-family: var(--hms-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid var(--hms-line);
+    color: var(--hms-canopy);
+}
+.hms-demo-banner__list a {
+    font-weight: 600;
+    color: var(--hms-canopy);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.hms-demo-banner__list a:hover { color: var(--hms-leaf); }
+html.theme-dark .hms-demo-banner { background: #15221a; border-bottom-color: var(--hms-line); }
+html.theme-dark .hms-demo-banner__list code { background: #0e1711; }
+@media (max-width: 767.98px) {
+    .hms-demo-banner__inner { padding: 12px 0; }
+    .hms-demo-banner__list { width: 100%; gap: 10px; }
+    .hms-demo-banner__list li { width: 100%; }
+}
+
 /* ---------- Top bar: always dark surface — keep light text in both themes ---------- */
 .top-header-bg { background: var(--hms-forest) !important; }
 .top-header { padding: 7px 0; }

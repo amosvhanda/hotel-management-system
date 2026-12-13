@@ -45,9 +45,7 @@
                 <div class="alert alert-light border mb-3" role="note">
                     <strong class="d-block mb-1">Demo staff login</strong>
                     <span class="d-block small text-secondary">Email: <code>{{ $demoAdmin }}</code></span>
-                    <span class="d-block small text-secondary">Password: <code>password</code>
-                        <span class="text-muted">(or <code>ADMIN_PASSWORD</code> from the server <code>.env</code>)</span>
-                    </span>
+                    <span class="d-block small text-secondary">Password: <code>password</code></span>
                 </div>
 
                 <form method="POST" action="{{ route('login') }}" class="row g-3">
