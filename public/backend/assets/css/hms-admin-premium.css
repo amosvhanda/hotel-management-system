@@ -499,6 +499,12 @@ html.dark-theme .btn-close { filter: invert(1); }
 .hms-top-site:hover { background: var(--hms-soft, #f5f5f0); color: inherit; }
 .hms-top-logo { max-height: 22px; width: auto; object-fit: contain; }
 .user-img--logo { object-fit: contain; background: #fff; padding: 4px; }
+.hms-admin-profile-card { padding: 28px 22px; }
+.hms-admin-profile-logo { max-height: 40px; width: auto; object-fit: contain; display: block; margin-left: auto; margin-right: auto; }
+.hms-admin-profile-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--hms-line, #e5e7eb); }
+.hms-admin-profile-photo.is-logo,
+.hms-preview.is-logo { object-fit: contain; background: #fff; padding: 10px; border-radius: 12px; }
+.hms-preview { max-width: 96px; max-height: 96px; width: auto; height: auto; border: 1px solid var(--hms-line, #e5e7eb); border-radius: 10px; }
 .hms-delta { font-weight: 600; }
 .hms-delta.is-up { color: var(--hms-ok); }
 .hms-delta.is-down { color: var(--hms-bad); }
