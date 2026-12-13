@@ -11,40 +11,51 @@ class UsersTableSeeder extends Seeder
     /**
      * Starter accounts on our own domain (config app.domain, e.g. hotel.synccode.co.zw).
      *
-     *   Admin: ADMIN_EMAIL / ADMIN_PASSWORD from .env (production sets these),
-     *          else admin@<domain> / "password" for local development.
-     *   Guest: guest@<domain> / "password" — a demo guest account.
+     * This is a public demo: both accounts are always reset to a known password so the
+     * credentials printed on the login pages keep working after every deploy.
+     *
+     *   Admin: ADMIN_EMAIL from .env, else admin@<domain> / "password"
+     *   Guest: guest@<domain> / "password"
+     *
+     * Passwords are always reset to "password" so the public demo login cards stay true.
+     * (ADMIN_PASSWORD is ignored for these seeded demo accounts.)
      *
      * Older installs had admin@gmail.com / user@gmail.com; those are moved to the new
-     * addresses (the admin also gets ADMIN_PASSWORD when it is set). Safe to run again.
+     * addresses. Safe to run again.
      */
     public function run(): void
     {
         $domain = config('app.domain');
         $adminEmail = env('ADMIN_EMAIL') ?: "admin@{$domain}";
-        $adminPassword = env('ADMIN_PASSWORD');
         $guestEmail = "guest@{$domain}";
+        $demoPassword = 'password';
 
-        $this->moveLegacy('admin@gmail.com', $adminEmail, $adminPassword);
+        $this->moveLegacy('admin@gmail.com', $adminEmail);
         $this->moveLegacy('user@gmail.com', $guestEmail);
 
-        // Only create the starter admin when the site has none (so renaming it in Admin
-        // later never brings a second one back on the next deploy).
-        if (! User::where('role', 'admin')->where('email', '!=', $adminEmail)->exists()) {
-            $admin = User::firstOrCreate(
-                ['email' => $adminEmail],
-                ['name' => 'Admin', 'password' => Hash::make($adminPassword ?: 'password'), 'role' => 'admin', 'status' => 'active']
-            );
-            $admin->assignRole('Super Admin');
-        }
+        $admin = User::updateOrCreate(
+            ['email' => $adminEmail],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make($demoPassword),
+                'role' => 'admin',
+                'status' => 'active',
+            ]
+        );
+        $admin->assignRole('Super Admin');
 
-        User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => $guestEmail],
-            ['name' => 'Guest User', 'password' => Hash::make('password'), 'role' => 'user', 'status' => 'active']
+            [
+                'name' => 'Guest User',
+                'password' => Hash::make($demoPassword),
+                'role' => 'user',
+                'status' => 'active',
+            ]
         );
     }
 
-    private function moveLegacy(string $old, string $new, ?string $password = null): void
+    private function moveLegacy(string $old, string $new): void
     {
         $user = User::where('email', $old)->first();
         if (! $user || User::where('email', $new)->exists()) {
@@ -52,9 +63,6 @@ class UsersTableSeeder extends Seeder
         }
 
         $user->email = $new;
-        if ($password) {
-            $user->password = Hash::make($password);
-        }
         $user->save();
     }
 }

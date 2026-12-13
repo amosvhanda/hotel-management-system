@@ -42,10 +42,11 @@
                     <div class="alert alert-success">{{ session('status') }}</div>
                 @endif
 
-                <div class="alert alert-light border mb-3" role="note">
-                    <strong class="d-block mb-1">Demo staff login</strong>
-                    <span class="d-block small text-secondary">Email: <code>{{ $demoAdmin }}</code></span>
-                    <span class="d-block small text-secondary">Password: <code>password</code></span>
+                <div class="alert alert-success border mb-3" role="note">
+                    <strong class="d-block mb-1">Working demo login</strong>
+                    <span class="d-block">Email: <code>{{ $demoAdmin }}</code></span>
+                    <span class="d-block">Password: <code>password</code></span>
+                    <span class="d-block small text-muted mt-1">Fields below are filled for you — click Sign in.</span>
                 </div>
 
                 <form method="POST" action="{{ route('login') }}" class="row g-3">
@@ -59,8 +60,8 @@
                     <div class="col-12">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-group" id="show_hide_password">
-                            <input type="password" name="password" id="password" autocomplete="current-password"
-                                   class="form-control border-end-0 @error('password') is-invalid @enderror" placeholder="Enter password">
+                            <input type="password" name="password" id="password" value="{{ old('password', 'password') }}" autocomplete="current-password"
+                                   class="form-control border-end-0 @error('password') is-invalid @enderror" placeholder="password">
                             <a href="javascript:;" class="input-group-text bg-transparent" aria-label="Show password"><i class="bx bx-hide"></i></a>
                         </div>
                         @error('password')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
