@@ -41,7 +41,14 @@
         .auth-card { width: 100%; max-width: 400px; }
         .auth-mobile-brand { display: none; font-family: var(--display); font-size: 20px; margin-bottom: 28px; color: var(--canopy); text-decoration: none; }
         .auth-card h1 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3vw, 40px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 8px; }
-        .auth-card .lead { color: var(--soft); margin: 0 0 28px; max-width: 46ch; }
+        .auth-card .lead { color: var(--soft); margin: 0 0 20px; max-width: 46ch; }
+        .hms-demo-creds {
+            display: grid; gap: 4px; margin: 0 0 22px; padding: 12px 14px;
+            border: 1px solid var(--line); border-radius: 8px; background: #f3f1e8;
+            font-size: 13.5px; color: var(--soft);
+        }
+        .hms-demo-creds strong { color: var(--ink); font-size: 14px; }
+        .hms-demo-creds code { font-size: 13px; color: var(--canopy); }
 
         .field { margin-bottom: 18px; }
         .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
