@@ -2,7 +2,7 @@
 # Targets: `app` (PHP-FPM) and `nginx` (static + FastCGI to app).
 # No Node process runs in the final images.
 
-FROM node:22-bookworm-slim AS assets
+FROM node:24-bookworm-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
