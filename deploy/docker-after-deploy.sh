@@ -46,6 +46,22 @@ php artisan migrate --force
 # ADMIN_EMAIL and guest@<DOMAIN>. Safe every deploy.
 php artisan db:seed --class=UsersTableSeeder --force || echo "WARNING: could not update starter logins" >&2
 
+# Force Sync Code Hotel brand images onto the persistent uploads volume
+# (volume otherwise keeps old ENTERPRISE wordmarks forever).
+if [ -d /var/www/upload-seed/site ]; then
+  mkdir -p public/upload/site
+  for brand in \
+    synccode-hotel-logo.png \
+    synccode-hotel-logo-light.png \
+    synccode-hotel-favicon.png \
+    synccode-hotel-logo.svg
+  do
+    if [ -f "/var/www/upload-seed/site/$brand" ]; then
+      cp -f "/var/www/upload-seed/site/$brand" "public/upload/site/$brand"
+    fi
+  done
+fi
+
 # Always keep Sync Code Hotel name + company contact details (info@sync-code.co.zw).
 php artisan db:seed --class=SyncCodeHotelBrandingSeeder --force || echo "WARNING: could not refresh Sync Code branding" >&2
 
