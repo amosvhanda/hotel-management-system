@@ -36,17 +36,17 @@
 }
 
 html.theme-dark {
-    --hms-ink: #eef0ed;
-    --hms-muted: #a8b0ab;
-    --hms-line: #2a342f;
-    --hms-soft: #1c2420;
-    --hms-paper: #0c100e;
-    --hms-brand: #7eb8c6;
-    --hms-brand-dark: #7eb8c6;
-    --hms-nav: #f5f7f0;
-    --hms-nav-hover: #7eb8c6;
-    --hms-nav-on-dark: #f5f7f0;
-    --hms-sand: #7eb8c6;
+    --hms-ink: #f2f2f2;
+    --hms-muted: #a3a3a3;
+    --hms-line: #2e2e2e;
+    --hms-soft: #222222;
+    --hms-paper: #0d0d0d;
+    --hms-brand: #ff6b81;
+    --hms-brand-dark: #ff6b81;
+    --hms-nav: #fafafa;
+    --hms-nav-hover: #ff6b81;
+    --hms-nav-on-dark: #fafafa;
+    --hms-sand: #ff6b81;
 }
 
 /* ---------- Type ---------- */
@@ -455,7 +455,7 @@ html.theme-dark .hms-stay { background: transparent; border: 0; }
 /* ---------- Invitation band + footer: night canopy ---------- */
 .hms-invite { background: var(--hms-forest); }
 .hms-invite h2 { font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 60; }
-.hms-invite__btn { background: var(--hms-sand); color: var(--hms-forest); border-radius: 6px; font-weight: 600; letter-spacing: .01em; }
+.hms-invite__btn { background: var(--hms-sand); color: #fff; border-radius: 6px; font-weight: 600; letter-spacing: .01em; }
 .hms-invite__btn:hover { background: #ddd0a8; color: var(--hms-forest); }
 
 .footer-area, .footer-bg { background: var(--hms-forest) !important; }
@@ -931,7 +931,7 @@ html.theme-dark .hms-reason span { color: var(--hms-ink); }
 
 /* Top line */
 .top-header { padding: 8px 0; }
-.hms-topline { margin: 0; font-family: var(--hms-display); font-style: italic; font-weight: 300; font-size: 15px; color: var(--hms-sand); letter-spacing: .005em; }
+.hms-topline { margin: 0; font-family: var(--hms-display); font-style: italic; font-weight: 300; font-size: 15px; color: var(--hms-on-dark-2, #cfcfcf); letter-spacing: .005em; }
 .top-header .header-right ul li { margin-left: 22px; }
 .top-header .header-right ul li i { color: var(--hms-sand) !important; margin-right: 6px; position: relative; top: 1px; }
 @media (max-width: 991px) { .hms-topline { display: none; } }
