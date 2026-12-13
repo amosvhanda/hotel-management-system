@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-label="Sync Code Hotel">
+  <g transform="translate(40,26)">
+    <polyline points="34,12 6,60 34,108" fill="none" stroke="#E10600" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <polyline points="86,12 114,60 86,108" fill="none" stroke="#0B0B0B" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path d="M58 44 A16 16 0 0 0 58 76 Z" fill="#E10600"/>
+    <path d="M62 44 A16 16 0 0 1 62 76 Z" fill="#0B0B0B"/>
+  </g>
+  <text x="244" y="108" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#0B0B0B" letter-spacing="1">SYNC CODE</text>
+  <text x="244" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#0B0B0B" letter-spacing="6">HOTEL</text>
+</svg>

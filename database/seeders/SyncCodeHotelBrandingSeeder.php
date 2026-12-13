@@ -22,19 +22,19 @@ class SyncCodeHotelBrandingSeeder extends Seeder
 
         $site->fill([
             'site_name'        => 'Sync Code Hotel',
-            'tagline'          => 'Hotel booking demo by Sync Code Enterprise',
-            'site_description' => 'Sync Code Hotel is the live hotel-management demo from Sync Code Enterprise — book rooms online, manage the back office, and pay with Paynow, EcoCash, or cash on arrival.',
+            'tagline'          => 'Hotel booking in Harare — a Sync Code demo',
+            'site_description' => 'Sync Code Hotel — book rooms online, manage the back office, and pay with Paynow, EcoCash, or cash on arrival.',
             'address'          => 'Harare, Zimbabwe',
             'phone'            => '+263 775 021912',
             'whatsapp_number'  => '+263 775 021912',
             'email'            => 'info@sync-code.co.zw',
             'facebook'         => 'https://www.facebook.com/profile.php?id=61568173688420',
-            'meta_title'       => 'Sync Code Hotel | Hotel booking demo by Sync Code',
-            'meta_description' => 'Live hotel management demo from Sync Code Enterprise. Book rooms in Harare, manage stays, and pay with Paynow, EcoCash or cash on arrival.',
-            'meta_keywords'    => 'Sync Code Hotel, Sync Code Enterprise, hotel booking Harare, hotel management system Zimbabwe',
+            'meta_title'       => 'Sync Code Hotel',
+            'meta_description' => 'Sync Code Hotel in Harare. Book rooms online and pay with Paynow, EcoCash or cash on arrival.',
+            'meta_keywords'    => 'Sync Code Hotel, hotel booking Harare, hotel management system Zimbabwe',
             'timezone'         => 'Africa/Harare',
             'default_currency' => 'USD',
-            'copyright'        => '© ' . date('Y') . ' Sync Code Enterprise. All rights reserved.',
+            'copyright'        => '© ' . date('Y') . ' Sync Code Hotel. All rights reserved.',
         ]);
 
         $logo = 'upload/site/synccode-hotel-logo.png';
@@ -48,11 +48,11 @@ class SyncCodeHotelBrandingSeeder extends Seeder
         }
 
         $home = is_array($site->homepage) ? $site->homepage : SiteSetting::HOME_DEFAULTS;
-        $home['hero_kicker'] = 'Sync Code';
+        $home['hero_kicker'] = 'Sync Code Hotel';
         $home['hero_title'] = $home['hero_title'] ?: 'A quiet room in the middle of Harare.';
-        $home['hero_text'] = 'Comfortable rooms in Harare, clear USD rates, and a booking you can pay with Paynow, EcoCash, or in cash when you arrive — a live Sync Code Enterprise demo.';
+        $home['hero_text'] = 'Comfortable rooms in Harare, clear USD rates, and a booking you can pay with Paynow, EcoCash, or in cash when you arrive.';
         $home['contact_hours'] = 'Monday to Saturday, 08:00–17:00. WhatsApp answered outside those hours when we can.';
-        $home['footer_plan'] = 'Check availability and book online, or call / WhatsApp Sync Code on +263 775 021912.';
+        $home['footer_plan'] = 'Check availability and book online, or call / WhatsApp Sync Code Hotel on +263 775 021912.';
         $site->homepage = $home;
 
         $site->save();
