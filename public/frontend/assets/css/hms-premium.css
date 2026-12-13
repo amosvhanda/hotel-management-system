@@ -1,35 +1,31 @@
 /* ==========================================================================
-   City Hotel — premium layer (charcoal + copper)
-   Loaded AFTER hms.css. Tokens also live in /hms-tokens.css; this file
-   keeps guest-facing refinements in sync.
+   City Hotel — premium layer (charcoal + cool teal)
+   Loaded AFTER hms.css. Tokens also live in /hms-tokens.css.
 
    Palette
-     forest   #121816   top bar, footer, dark bands
+     forest   #121816   top bar, footer
      canopy   #1c2421   buttons, links
      leaf     #2f3d38   hover
-     copper   #b87333   accents (sand token)
-     paper    #f7f5f1   page background
-   Type
-     Fraunces (display) + Hanken Grotesk (text)
+     teal     #3a7a8c   accents (sand token) — not brown
+     paper    #f5f6f5   page background
    ========================================================================== */
 
 :root {
     --hms-forest: #121816;
     --hms-canopy: #1c2421;
     --hms-leaf: #2f3d38;
-    --hms-sand: #b87333;
+    --hms-sand: #3a7a8c;
 
     --hms-brand: #2f3d38;
     --hms-brand-dark: #1c2421;
     --hms-ink: #121816;
-    --hms-muted: #5c6561;
-    --hms-line: #ddd8cf;
-    --hms-soft: #efece6;
-    --hms-paper: #f7f5f1;
+    --hms-muted: #5a6360;
+    --hms-line: #d5d9d7;
+    --hms-soft: #eceeed;
+    --hms-paper: #f5f6f5;
     --hms-radius: 8px;
     --hms-shadow: 0 1px 2px rgba(18, 24, 22, .06), 0 12px 32px rgba(18, 24, 22, .07);
 
-    /* Nav text: adapt per theme so hover/active never use dark ink on dark paper */
     --hms-nav: #121816;
     --hms-nav-hover: #1c2421;
     --hms-nav-on-dark: #e8ebe8;
@@ -45,12 +41,12 @@ html.theme-dark {
     --hms-line: #2a342f;
     --hms-soft: #1c2420;
     --hms-paper: #0c100e;
-    --hms-brand: #d4a574;
-    --hms-brand-dark: #d4a574;
+    --hms-brand: #7eb8c6;
+    --hms-brand-dark: #7eb8c6;
     --hms-nav: #f5f7f0;
-    --hms-nav-hover: #d4a574;
+    --hms-nav-hover: #7eb8c6;
     --hms-nav-on-dark: #f5f7f0;
-    --hms-sand: #d4a574;
+    --hms-sand: #7eb8c6;
 }
 
 /* ---------- Type ---------- */

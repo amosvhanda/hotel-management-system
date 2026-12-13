@@ -11,7 +11,7 @@
     <title>@yield('title', 'Sign in') | {{ $site->name }}</title>
     @include('partials.favicons', ['iconSite' => $site])
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=5">
     @include('partials.theme-vars')
     <style>
         :root {

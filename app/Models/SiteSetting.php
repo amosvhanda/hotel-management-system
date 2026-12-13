@@ -130,11 +130,11 @@ class SiteSetting extends Model
         'forest' => '#121816',
         'canopy' => '#1c2421',
         'leaf'   => '#2f3d38',
-        'sand'   => '#b87333',
-        'paper'  => '#f7f5f1',
-        'card'   => '#fcfbf8',
+        'sand'   => '#3a7a8c',
+        'paper'  => '#f5f6f5',
+        'card'   => '#fbfbfb',
         'ink'    => '#121816',
-        'muted'  => '#5c6561',
+        'muted'  => '#5a6360',
     ];
 
     /** Saved colours merged over the defaults. Invalid values are ignored. */

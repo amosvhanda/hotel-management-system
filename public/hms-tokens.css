@@ -1,8 +1,6 @@
 /* ==========================================================================
    City Hotel — THE colour controller.
-   Charcoal + copper for a Harare city stay (not safari-lodge green).
-   One file drives the public site, sign-in pages and the admin panel.
-   Dark mode (admin) only swaps these same variables.
+   Charcoal + cool teal (no copper/brown). One file for guest + admin.
    ========================================================================== */
 :root {
     /* brand */
@@ -10,50 +8,49 @@
     --hms-forest-2: #1a221f;
     --hms-canopy: #1c2421;      --hms-canopy-rgb: 28, 36, 33;
     --hms-leaf: #2f3d38;        --hms-leaf-rgb: 47, 61, 56;
-    --hms-sand: #b87333;        --hms-sand-rgb: 184, 115, 51;
+    --hms-sand: #3a7a8c;        --hms-sand-rgb: 58, 122, 140;
 
-    /* actions: buttons, links, focus, active states */
+    /* actions */
     --hms-primary: var(--hms-canopy);       --hms-primary-rgb: var(--hms-canopy-rgb);
     --hms-primary-hover: var(--hms-leaf);
-    --hms-primary-text: #f7f5f1;
+    --hms-primary-text: #f5f7f6;
     --hms-link: var(--hms-canopy);
     --hms-focus: rgba(var(--hms-sand-rgb), .22);
 
     /* surfaces */
-    --hms-paper: #f7f5f1;       --hms-paper-rgb: 247, 245, 241;
-    --hms-card: #fcfbf8;
+    --hms-paper: #f5f6f5;       --hms-paper-rgb: 245, 246, 245;
+    --hms-card: #fbfbfb;
     --hms-field: #ffffff;
-    --hms-soft: #efece6;
-    --hms-soft-2: #e4e0d8;
-    --hms-line: #ddd8cf;
-    --hms-line-strong: #c5bfb4;
+    --hms-soft: #eceeed;
+    --hms-soft-2: #e0e3e2;
+    --hms-line: #d5d9d7;
+    --hms-line-strong: #bdc3c0;
 
     /* text */
     --hms-ink: #121816;
-    --hms-muted: #5c6561;
-    --hms-muted-2: #8f9793;
-    --hms-on-dark: #f7f5f1;     --hms-on-dark-rgb: 247, 245, 241;
-    --hms-on-dark-2: #cfd5d1;
+    --hms-muted: #5a6360;
+    --hms-muted-2: #8a9290;
+    --hms-on-dark: #f5f7f6;     --hms-on-dark-rgb: 245, 247, 246;
+    --hms-on-dark-2: #cfd5d2;
     --hms-on-dark-3: #8f9894;
 
-    /* status: text / soft background / border / solid fill */
+    /* status */
     --hms-ok:   #24492f;  --hms-ok-bg:   #e1eddc;  --hms-ok-line:   #cfe0c9;  --hms-ok-fill:   #3f6b4a;
     --hms-warn: #6b5316;  --hms-warn-bg: #f1ead2;  --hms-warn-line: #e5dbb5;  --hms-warn-fill: #c9a24a;
     --hms-bad:  #84301f;  --hms-bad-bg:  #f3ddd8;  --hms-bad-line:  #e8c7bf;  --hms-bad-fill:  #84301f;
     --hms-bad-dark: #6c2618;
-    --hms-info: #2f4a44;  --hms-info-bg: #e2e8e6;  --hms-info-line: #c9d4d0;  --hms-info-fill: #2f4a44;
+    --hms-info: #2a5a68;  --hms-info-bg: #e0eef1;  --hms-info-line: #c5dde3;  --hms-info-fill: #3a7a8c;
 
     /* type */
     --hms-display: "Fraunces", Georgia, serif;
     --hms-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
 }
 
-/* Admin dark mode: same names, darker values. */
 html.dark-theme {
     --hms-primary: #3d4f48;
     --hms-primary-rgb: 61, 79, 72;
     --hms-primary-hover: #51665d;
-    --hms-link: #d4a574;
+    --hms-link: #7eb8c6;
     --hms-paper: #0c100e;       --hms-paper-rgb: 12, 16, 14;
     --hms-card: #151b18;
     --hms-field: #101512;
@@ -67,6 +64,6 @@ html.dark-theme {
     --hms-ok: #a8d4b2;   --hms-ok-bg: #1a2e22;   --hms-ok-line: #2f5d3f;
     --hms-warn: #e4cf8a; --hms-warn-bg: #3a321a; --hms-warn-line: #5a4a22;
     --hms-bad: #f0a99a;  --hms-bad-bg: #3a1f1a;  --hms-bad-line: #5a2f27;
-    --hms-info: #b8c9c3; --hms-info-bg: #1c2420; --hms-info-line: #2f4a44;
-    --hms-sand: #d4a574; --hms-sand-rgb: 212, 165, 116;
+    --hms-info: #7eb8c6; --hms-info-bg: #163038; --hms-info-line: #2a5a68;
+    --hms-sand: #7eb8c6; --hms-sand-rgb: 126, 184, 198;
 }

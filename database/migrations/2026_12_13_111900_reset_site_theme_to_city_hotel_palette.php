@@ -14,7 +14,7 @@ return new class extends Migration
             return;
         }
 
-        $old = ['#14241b', '#1f3a2b', '#3f6b4a', '#c9b88a', '#f4f3ec'];
+        $old = ['#14241b', '#1f3a2b', '#3f6b4a', '#c9b88a', '#f4f3ec', '#b87333', '#f7f5f1', '#d4a574'];
 
         foreach (DB::table('site_settings')->select('id', 'theme')->get() as $row) {
             $theme = is_string($row->theme) ? json_decode($row->theme, true) : $row->theme;
