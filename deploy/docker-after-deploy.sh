@@ -43,16 +43,20 @@ echo "Database connection OK\n";
 php artisan migrate --force
 
 # Logins on our domain: moves admin@gmail.com / user@gmail.com to
-# ADMIN_EMAIL (with ADMIN_PASSWORD) and guest@<DOMAIN>. Safe every deploy.
+# ADMIN_EMAIL and guest@<DOMAIN>. Safe every deploy.
 php artisan db:seed --class=UsersTableSeeder --force || echo "WARNING: could not update starter logins" >&2
 
-# One time only: Mopane Heights branding, rooms, photos and page text.
-# The marker lives in storage/ (kept between deploys), so later edits made in
+# Always keep Sync Code Hotel name + company contact details (info@sync-code.co.zw).
+php artisan db:seed --class=SyncCodeHotelBrandingSeeder --force || echo "WARNING: could not refresh Sync Code branding" >&2
+
+# One time only: demo rooms, photos and page text.
+# The marker lives in storage/ (kept between deploys), so later room edits made in
 # Admin are never overwritten. Delete storage/app/.demo_content_done to re-run.
 if [ ! -f storage/app/.demo_content_done ]; then
-  echo "Loading Mopane Heights content (first time only)..."
+  echo "Loading Sync Code Hotel demo content (first time only)..."
   if php artisan db:seed --class=ZimbabweDemoSeeder --force; then
     touch storage/app/.demo_content_done
+    php artisan db:seed --class=SyncCodeHotelBrandingSeeder --force || true
   else
     echo "WARNING: demo content failed to load — site still goes live." >&2
   fi

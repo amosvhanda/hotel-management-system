@@ -136,18 +136,18 @@ class AdminTest extends TestCase
     {
         $admin = $this->superAdmin();
         $site = SiteSetting::create([
-            'site_name' => 'Mopane Heights Hotel',
+            'site_name' => 'Sync Code Hotel',
             'default_currency' => 'USD',
         ]);
 
         $this->actingAs($admin)->post(route('homepage.update'), [
             'id' => $site->id,
-            'hero_title' => 'Evenings on Samora Machel',
+            'hero_title' => 'Evenings in Harare',
             'hero_text' => 'A calm city hotel.',
         ])->assertRedirect();
 
         SiteSetting::flushCurrent();
-        $this->get('/')->assertOk()->assertSee('Evenings on Samora Machel');
+        $this->get('/')->assertOk()->assertSee('Evenings in Harare');
 
         $this->actingAs($admin)->post(route('faq.store'), [
             'question' => 'Is breakfast included?',

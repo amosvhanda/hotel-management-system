@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             SettingsSeeder::class,
             UsersTableSeeder::class,
+            SyncCodeHotelBrandingSeeder::class,
         ]);
     }
 }

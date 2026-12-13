@@ -56,28 +56,38 @@ class ZimbabweDemoSeeder extends Seeder
     {
         $site = SiteSetting::orderBy('id')->first() ?? new SiteSetting();
         $site->fill([
-            'site_name'        => 'Mopane Heights Hotel',
-            'tagline'          => 'Your Peaceful Stay in the Heart of Harare',
-            'site_description' => 'Mopane Heights Hotel is a modern city hotel in Harare with comfortable rooms, a restaurant serving local and international dishes, free Wi-Fi and easy online booking — pay with Paynow, EcoCash, or in cash when you arrive.',
-            'address'          => '45 Samora Machel Avenue, Harare, Zimbabwe',
-            'phone'            => null,
-            'email'            => 'reservations@' . config('app.domain'),
-            'meta_title'       => 'Mopane Heights Hotel | Book a Hotel Room in Harare',
-            'meta_description' => 'Book comfortable rooms in central Harare. Free Wi-Fi, restaurant, airport transfers. Pay with Paynow, EcoCash or in cash on arrival.',
-            'meta_keywords'    => 'Harare hotel, Zimbabwe hotel, hotel booking Harare, EcoCash hotel booking',
+            'site_name'        => 'Sync Code Hotel',
+            'tagline'          => 'Hotel booking demo by Sync Code Enterprise',
+            'site_description' => 'Sync Code Hotel is the live hotel-management demo from Sync Code Enterprise — comfortable rooms in Harare, free Wi-Fi, and easy online booking. Pay with Paynow, EcoCash, or in cash when you arrive.',
+            'address'          => 'Harare, Zimbabwe',
+            'phone'            => '+263 775 021912',
+            'whatsapp_number'  => '+263 775 021912',
+            'email'            => 'info@sync-code.co.zw',
+            'facebook'         => 'https://www.facebook.com/profile.php?id=61568173688420',
+            'meta_title'       => 'Sync Code Hotel | Hotel booking demo by Sync Code',
+            'meta_description' => 'Live hotel management demo from Sync Code Enterprise. Book rooms in Harare, manage stays, and pay with Paynow, EcoCash or cash on arrival.',
+            'meta_keywords'    => 'Sync Code Hotel, Sync Code Enterprise, hotel booking Harare, hotel management system Zimbabwe',
             'timezone'         => 'Africa/Harare',
             'default_currency' => 'USD',
-            'copyright'        => null,
+            'copyright'        => '© ' . date('Y') . ' Sync Code Enterprise. All rights reserved.',
         ]);
-        // Use the demo logo only if no own logo is set (or it is still the old template one).
-        if (blank($site->logo) || ! is_file(public_path($site->logo)) || $site->logo === 'upload/site/1770528607651701.png') {
+        // Prefer Sync Code branding; fall back to older demo assets if missing.
+        if (is_file(public_path('upload/site/synccode-hotel-logo.png'))) {
+            $site->logo = 'upload/site/synccode-hotel-logo.png';
+        } elseif (blank($site->logo) || ! is_file(public_path($site->logo)) || $site->logo === 'upload/site/1770528607651701.png') {
             $site->logo = 'upload/site/mopane-heights-logo.png';
         }
-        if (blank($site->favicon) || ! is_file(public_path($site->favicon))) {
+        if (is_file(public_path('upload/site/synccode-hotel-favicon.png'))) {
+            $site->favicon = 'upload/site/synccode-hotel-favicon.png';
+        } elseif (blank($site->favicon) || ! is_file(public_path($site->favicon))) {
             $site->favicon = 'upload/site/mopane-heights-favicon.png';
         }
 
         $home = SiteSetting::HOME_DEFAULTS;
+        $home['hero_kicker'] = 'Sync Code';
+        $home['hero_text'] = 'Comfortable rooms in Harare, clear USD rates, and a booking you can pay with Paynow, EcoCash, or in cash when you arrive — a live Sync Code Enterprise demo.';
+        $home['contact_hours'] = 'Monday to Saturday, 08:00–17:00. WhatsApp answered outside those hours when we can.';
+        $home['footer_plan'] = 'Check availability and book online, or call / WhatsApp Sync Code on +263 775 021912.';
         $home['hero_image'] = 'upload/site/mopane-hero.jpg';
         $home['faq_image'] = 'upload/site/mopane-faq.jpg';
         $this->copyAsset('frontend/assets/img/hotel/facade.jpg', $home['hero_image']);
@@ -195,7 +205,7 @@ class ZimbabweDemoSeeder extends Seeder
         $shots = [
             ['pool.jpg', 'The pool, open from morning until the light goes'],
             ['dining.jpg', 'Dinner in the restaurant, when you are ready'],
-            ['lobby.jpg', 'The lobby on Samora Machel Avenue'],
+            ['lobby.jpg', 'The lobby at Sync Code Hotel'],
         ];
 
         Gallery::query()->update(['show_on_home' => false]);

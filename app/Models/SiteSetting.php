@@ -23,9 +23,9 @@ class SiteSetting extends Model
 
     /** Copy shown until the hotel types its own in Homepage settings. */
     public const HOME_DEFAULTS = [
-        'hero_kicker' => 'Harare',
+        'hero_kicker' => 'Sync Code',
         'hero_title' => 'A quiet room in the middle of Harare.',
-        'hero_text' => 'Comfortable rooms on Samora Machel Avenue, a kitchen that cooks sadza as well as steak, and a booking you can pay with Paynow, EcoCash, or in cash when you arrive.',
+        'hero_text' => 'Comfortable rooms in Harare, clear USD rates, and a booking you can pay with Paynow, EcoCash, or in cash when you arrive — a live Sync Code Enterprise demo.',
         'booking_note' => 'Pay online with Paynow or EcoCash, or in cash when you arrive. No booking fee.',
         'rooms_kicker' => 'Rooms',
         'rooms_title' => 'Rooms for a night, a week, or the conference',

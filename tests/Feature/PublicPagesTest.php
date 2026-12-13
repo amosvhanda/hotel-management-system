@@ -23,8 +23,10 @@ class PublicPagesTest extends TestCase
     public function test_homepage_shows_hotel_rooms_services_and_working_links(): void
     {
         $html = $this->get('/')->assertOk()
-            ->assertSee('Mopane Heights Hotel')
+            ->assertSee('Sync Code Hotel')
             ->assertSee('A quiet room in the middle of Harare.')
+            ->assertSee('info@sync-code.co.zw')
+            ->assertSee('+263 775 021912')
             ->assertSee('Standard Single Room')
             ->assertSee('Restaurant &amp; Bar', false)
             ->assertSee('How do I book a room?')

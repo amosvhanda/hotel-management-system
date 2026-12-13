@@ -91,7 +91,7 @@ Booking confirmations use the SMTP details saved in **Admin → Settings → SMT
 php artisan db:seed --class=ZimbabweDemoSeeder
 ```
 
-Fills the site with **fictional** sample content: *Mopane Heights Hotel* in Harare, rooms priced in USD, Zimbabwean staff names, guest reviews, blog posts and services. Safe to run more than once; it never changes logins or passwords. **Replace the sample hotel details, team and reviews with your real ones before going live.**
+Fills the site with **demo** content branded as *Sync Code Hotel* (Sync Code Enterprise contact details), rooms priced in USD, sample staff names, guest reviews, blog posts and services. Safe to run more than once; it never changes logins or passwords.
 
 ---
 

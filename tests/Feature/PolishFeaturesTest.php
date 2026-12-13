@@ -26,7 +26,7 @@ class PolishFeaturesTest extends TestCase
 
     public function test_auth_pages_show_the_uploaded_logo(): void
     {
-        SiteSetting::create(['site_name' => 'Mopane Heights', 'logo' => 'upload/site/logo.png']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel', 'logo' => 'upload/site/logo.png']);
 
         $this->get('/login')->assertOk()->assertSee('upload/site/logo.png', false);
     }
@@ -42,7 +42,7 @@ class PolishFeaturesTest extends TestCase
     public function test_saving_colours_changes_the_public_site_admin_and_login(): void
     {
         $admin = $this->superAdmin();
-        SiteSetting::create(['site_name' => 'Mopane Heights']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel']);
 
         $this->actingAs($admin)->post('/theme/update', $this->palette(['canopy' => '#112233']))
             ->assertRedirect()->assertSessionHas('alert-type', 'success');
@@ -56,7 +56,7 @@ class PolishFeaturesTest extends TestCase
 
     public function test_unchanged_palette_adds_no_override_block(): void
     {
-        SiteSetting::create(['site_name' => 'Mopane Heights']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel']);
 
         $this->get('/')->assertOk()->assertDontSee('id="hms-theme"', false);
     }
@@ -64,7 +64,7 @@ class PolishFeaturesTest extends TestCase
     public function test_invalid_colours_are_rejected(): void
     {
         $admin = $this->superAdmin();
-        SiteSetting::create(['site_name' => 'Mopane Heights']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel']);
 
         $this->actingAs($admin)->post('/theme/update', $this->palette(['canopy' => 'red; } body { display:none']))
             ->assertSessionHasErrors('canopy');
@@ -75,7 +75,7 @@ class PolishFeaturesTest extends TestCase
     public function test_reset_restores_the_original_palette(): void
     {
         $admin = $this->superAdmin();
-        SiteSetting::create(['site_name' => 'Mopane Heights']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel']);
         $this->actingAs($admin)->post('/theme/update', $this->palette(['leaf' => '#445566']));
         $this->assertTrue(SiteSetting::current()->themeIsCustom());
 
@@ -189,7 +189,7 @@ class PolishFeaturesTest extends TestCase
 
     public function test_the_sidebar_shows_the_site_logo_and_the_colours_link(): void
     {
-        SiteSetting::create(['site_name' => 'Mopane Heights', 'logo' => 'upload/site/logo.png']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel', 'logo' => 'upload/site/logo.png']);
 
         $this->actingAs($this->superAdmin())->get('/admin/dashboard')
             ->assertSee('hms-brand-logo', false)->assertSee('upload/site/logo.png', false)->assertSee('Brand colours');

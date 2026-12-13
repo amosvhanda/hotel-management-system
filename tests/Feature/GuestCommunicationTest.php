@@ -21,7 +21,7 @@ class GuestCommunicationTest extends TestCase
     {
         parent::setUp();
         Mail::fake();
-        SiteSetting::create(['site_name' => 'Mopane Heights Hotel', 'email' => 'reservations@hotel.test', 'phone' => '0771 234 567', 'address' => '45 Samora Machel Ave']);
+        SiteSetting::create(['site_name' => 'Sync Code Hotel', 'email' => 'reservations@hotel.test', 'phone' => '0771 234 567', 'address' => 'Harare, Zimbabwe']);
         SiteSetting::flushCurrent();
     }
 
@@ -145,7 +145,7 @@ class GuestCommunicationTest extends TestCase
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: ' . url('/sitemap.xml'))->assertSee('Disallow: /admin');
 
         $this->get('/room/details/' . $room->id)->assertOk()
-            ->assertSee('<meta property="og:title" content="Executive Suite | Mopane Heights Hotel">', false)
+            ->assertSee('<meta property="og:title" content="Executive Suite | Sync Code Hotel">', false)
             ->assertSee('upload/roomimg/suite.jpg', false)
             ->assertSee('"@type":"HotelRoom"', false);
         $this->get('/')->assertSee('"@type":"Hotel"', false)->assertSee('og:image', false);
