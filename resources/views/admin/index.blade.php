@@ -3,6 +3,7 @@
 @section('admin')
 
 @php
+    $site = App\Models\SiteSetting::current();
     $money = fn ($v) => '$' . number_format((float) $v, 2);
     $money0 = fn ($v) => '$' . number_format((float) $v, 0);
     $hour = now()->hour;
@@ -20,9 +21,12 @@
 
     {{-- Header --}}
     <div class="hms-dash-head">
-        <div>
-            <h4>Good {{ $greeting }}, {{ \Illuminate\Support\Str::before(Auth::user()->name, ' ') }}</h4>
-            <p class="text-secondary mb-0">{{ now()->format('l, d F Y') }}. {{ $stats['arrivals_today'] }} arriving and {{ $stats['departures_today'] }} leaving today.</p>
+        <div class="hms-dash-brand">
+            <img src="{{ $site->logo_url }}" alt="{{ $site->name }}" class="hms-dash-logo">
+            <div>
+                <h4>Good {{ $greeting }}, {{ \Illuminate\Support\Str::before(Auth::user()->name, ' ') }}</h4>
+                <p class="text-secondary mb-0">{{ now()->format('l, d F Y') }}. {{ $stats['arrivals_today'] }} arriving and {{ $stats['departures_today'] }} leaving today.</p>
+            </div>
         </div>
         <div class="hms-dash-actions">
             <a href="{{ route('add.room.list') }}" class="btn btn-primary"><i class="bx bx-plus"></i> New booking</a>
@@ -109,7 +113,7 @@
                             <li class="list-group-item hms-row">
                                 <div class="hms-row-main">
                                     <a href="{{ route('edit_booking', $a->id) }}" class="fw-semibold text-dark d-block text-truncate">{{ $a->name }}</a>
-                                    <small class="text-secondary">Confirm booking #{{ $a->code }} · {{ $a->room->type->name ?? 'Room' }}</small>
+                                    <small class="text-secondary">Confirm booking #{{ $a->code }} · {{ $a->room?->type?->name ?? 'Room' }}</small>
                                 </div>
                                 <a href="{{ route('edit_booking', $a->id) }}" class="btn btn-sm btn-light">Review</a>
                             </li>
@@ -170,7 +174,7 @@
                                 <div class="hms-date-chip"><strong>{{ \Carbon\Carbon::parse($a->check_in)->format('d') }}</strong><span>{{ \Carbon\Carbon::parse($a->check_in)->format('M') }}</span></div>
                                 <div class="hms-row-main">
                                     <a href="{{ route('edit_booking', $a->id) }}" class="fw-semibold text-dark d-block text-truncate">{{ $a->name }}</a>
-                                    <small class="text-secondary">{{ $a->room->type->name ?? 'Room' }} · {{ (int) $a->total_night }} night(s) · {{ $a->number_of_rooms }} room(s)</small>
+                                    <small class="text-secondary">{{ $a->room?->type?->name ?? 'Room' }} · {{ (int) $a->total_night }} night(s) · {{ $a->number_of_rooms }} room(s)</small>
                                 </div>
                                 {!! $paidBadge($a) !!}
                             </li>
@@ -184,7 +188,7 @@
                                 <div class="hms-date-chip"><strong>{{ \Carbon\Carbon::parse($a->check_out)->format('d') }}</strong><span>{{ \Carbon\Carbon::parse($a->check_out)->format('M') }}</span></div>
                                 <div class="hms-row-main">
                                     <a href="{{ route('edit_booking', $a->id) }}" class="fw-semibold text-dark d-block text-truncate">{{ $a->name }}</a>
-                                    <small class="text-secondary">{{ $a->room->type->name ?? 'Room' }} · {{ $a->phone }}</small>
+                                    <small class="text-secondary">{{ $a->room?->type?->name ?? 'Room' }} · {{ $a->phone }}</small>
                                 </div>
                                 {!! $paidBadge($a) !!}
                             </li>
@@ -258,7 +262,7 @@
                             <tr>
                                 <td><a href="{{ route('edit_booking', $item->id) }}" class="fw-semibold">#{{ $item->code }}</a><br><small>{{ $item->created_at?->format('d M Y') }}</small></td>
                                 <td>{{ $item->name }}<br><small>{{ $item->phone }}</small></td>
-                                <td>{{ $item->room->type->name ?? '—' }}<br><small>{{ $item->number_of_rooms }} room(s)</small></td>
+                                <td>{{ $item->room?->type?->name ?? '—' }}<br><small>{{ $item->number_of_rooms }} room(s)</small></td>
                                 <td>{{ \Carbon\Carbon::parse($item->check_in)->format('d M') }} – {{ \Carbon\Carbon::parse($item->check_out)->format('d M') }}</td>
                                 <td class="text-end fw-semibold">{{ $money($item->total_price) }}</td>
                                 <td>{!! $statusBadge($item) !!} {!! $paidBadge($item) !!}</td>

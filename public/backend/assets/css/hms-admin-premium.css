@@ -491,8 +491,14 @@ html.dark-theme .btn-close { filter: invert(1); }
 
 /* ---------- Dashboard ---------- */
 .hms-dash-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 1.5rem; }
+.hms-dash-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.hms-dash-logo { max-height: 44px; width: auto; object-fit: contain; }
 .hms-dash-head h4 { font-family: var(--hms-display); font-size: 32px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 4px; }
 .hms-dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hms-top-site { align-items: center; gap: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--hms-line, #e5e7eb); color: inherit; text-decoration: none; font-size: 13px; font-weight: 600; }
+.hms-top-site:hover { background: var(--hms-soft, #f5f5f0); color: inherit; }
+.hms-top-logo { max-height: 22px; width: auto; object-fit: contain; }
+.user-img--logo { object-fit: contain; background: #fff; padding: 4px; }
 .hms-delta { font-weight: 600; }
 .hms-delta.is-up { color: var(--hms-ok); }
 .hms-delta.is-down { color: var(--hms-bad); }
@@ -531,7 +537,8 @@ html.dark-theme .btn-close { filter: invert(1); }
 .hms-brand-full .logo-text { margin: 0; font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.005em; color: var(--hms-on-dark) !important; }
 .hms-brand-logo { max-height: 34px; max-width: 160px; width: auto; display: block; }
 .hms-brand-chip { background: var(--hms-on-dark); border-radius: 6px; padding: 5px 9px; display: inline-flex; }
-.hms-brand-mark { display: none; width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
+.hms-brand-mark { display: none; width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; }
+.sidebar-wrapper .menu-label { opacity: .65; letter-spacing: .06em; font-size: 11px; text-transform: uppercase; font-weight: 600; margin-top: 10px; }
 .sidebar-wrapper .toggle-icon { color: var(--hms-on-dark-3) !important; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; flex: none; }
 .sidebar-wrapper .toggle-icon:hover { background: rgba(var(--hms-on-dark-rgb), .08); color: var(--hms-on-dark) !important; }
 

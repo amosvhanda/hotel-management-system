@@ -42,8 +42,8 @@
    <!-- dataTables CSS --> 
 
 	<link href="{{ asset('hms-tokens.css') }}?v=2" rel="stylesheet" />
-	<link href="{{ asset('backend/assets/css/hms-admin.css') }}?v=2" rel="stylesheet" />
-	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=11" rel="stylesheet" />
+	<link href="{{ asset('backend/assets/css/hms-admin.css') }}?v=3" rel="stylesheet" />
+	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=12" rel="stylesheet" />
 	@include('partials.theme-vars')
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 	<!-- jQuery first, so inline scripts inside pages can use it -->
