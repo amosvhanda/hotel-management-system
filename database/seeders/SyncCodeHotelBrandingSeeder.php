@@ -57,7 +57,7 @@ class SyncCodeHotelBrandingSeeder extends Seeder
 
         // Older demo captions used the fictional Mopane street address.
         Gallery::query()
-            ->where('title', 'like', '%Samora Machel%')
-            ->update(['title' => 'The lobby at Sync Code Hotel']);
+            ->where('caption', 'like', '%Samora Machel%')
+            ->update(['caption' => 'The lobby at Sync Code Hotel']);
     }
 }
