@@ -1,6 +1,7 @@
 @php
     $site = App\Models\SiteSetting::current();
     $cover = App\Models\Room::whereNotNull('image')->latest()->value('image');
+    $demoAdmin = 'admin@' . config('app.domain');
 @endphp
 <!doctype html>
 <html lang="en">
@@ -41,12 +42,20 @@
                     <div class="alert alert-success">{{ session('status') }}</div>
                 @endif
 
+                <div class="alert alert-light border mb-3" role="note">
+                    <strong class="d-block mb-1">Demo staff login</strong>
+                    <span class="d-block small text-secondary">Email: <code>{{ $demoAdmin }}</code></span>
+                    <span class="d-block small text-secondary">Password: <code>password</code>
+                        <span class="text-muted">(or <code>ADMIN_PASSWORD</code> from the server <code>.env</code>)</span>
+                    </span>
+                </div>
+
                 <form method="POST" action="{{ route('login') }}" class="row g-3">
                     @csrf
                     <div class="col-12">
                         <label for="login" class="form-label">Email, username or phone</label>
-                        <input type="text" name="login" id="login" value="{{ old('login') }}" autofocus autocomplete="username"
-                               class="form-control @error('login') is-invalid @enderror" placeholder="admin@{{ config('app.domain') }}">
+                        <input type="text" name="login" id="login" value="{{ old('login', $demoAdmin) }}" autofocus autocomplete="username"
+                               class="form-control @error('login') is-invalid @enderror" placeholder="{{ $demoAdmin }}">
                         @error('login')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="col-12">

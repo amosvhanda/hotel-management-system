@@ -1,14 +1,21 @@
 @extends('auth.layout')
 @section('title', 'Sign in')
 @section('content')
+    @php($demoGuest = 'guest@' . config('app.domain'))
     <h1>Welcome back</h1>
     <p class="lead">Sign in to manage your stays.</p>
+
+    <aside class="hms-demo-creds" role="note">
+        <strong>Demo guest login</strong>
+        <span>Email: <code>{{ $demoGuest }}</code></span>
+        <span>Password: <code>password</code></span>
+    </aside>
 
     <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
         <div class="field">
             <label for="login">Email, username or phone</label>
-            <input type="text" name="login" id="login" value="{{ old('login') }}" required autofocus autocomplete="username" @error('login') aria-invalid="true" @enderror>
+            <input type="text" name="login" id="login" value="{{ old('login', $demoGuest) }}" required autofocus autocomplete="username" placeholder="{{ $demoGuest }}" @error('login') aria-invalid="true" @enderror>
             @error('login')<div class="err">{{ $message }}</div>@enderror
         </div>
         <div class="field">
