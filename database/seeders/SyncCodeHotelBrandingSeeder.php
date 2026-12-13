@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Gallery;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
 
@@ -53,5 +54,10 @@ class SyncCodeHotelBrandingSeeder extends Seeder
 
         $site->save();
         SiteSetting::flushCurrent();
+
+        // Older demo captions used the fictional Mopane street address.
+        Gallery::query()
+            ->where('title', 'like', '%Samora Machel%')
+            ->update(['title' => 'The lobby at Sync Code Hotel']);
     }
 }
