@@ -24,7 +24,7 @@
                     <div class="service-article-content">
                         <p>{!! nl2br(e($service->description)) !!}</p>
                     </div>
-                    <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5 mt-3">Book a Room</a>
+                    <a href="{{ route('froom.all') }}" class="hms-btn mt-3">Book a room</a>
                 </div>
             </div>
 

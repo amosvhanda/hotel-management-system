@@ -2,28 +2,21 @@
 @section('title', 'Notifications')
 @section('admin')
 
+@php
+    $hmsPageActions = $unread
+        ? '<form method="POST" action="'.route('admin.notifications.read_all').'" class="d-inline">'.csrf_field().'<button type="submit" class="btn btn-outline-primary"><i class="bx bx-check-double"></i> Mark all as read</button></form>'
+        : null;
+@endphp
+
 <div class="page-content">
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Notifications</div>
-        <div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}"><i class="bx bx-home-alt"></i></a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Notifications</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="ms-auto">
-            @if ($unread)
-                <form method="POST" action="{{ route('admin.notifications.read_all') }}">@csrf
-                    <button class="btn btn-outline-primary"><i class="bx bx-check-double"></i> Mark all as read</button>
-                </form>
-            @endif
-        </div>
-    </div>
+    @include('admin.partials.page_header', [
+        'title' => 'Notifications',
+        'lead' => 'New bookings and payments that need a look.',
+        'actions' => $hmsPageActions,
+    ])
 
     <div class="card">
-        <div class="card-header">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
             <ul class="nav nav-tabs card-header-tabs border-0">
                 <li class="nav-item"><a class="nav-link {{ $filter === 'all' ? 'active' : '' }}" href="{{ route('admin.notifications') }}">All</a></li>
                 <li class="nav-item"><a class="nav-link {{ $filter === 'unread' ? 'active' : '' }}" href="{{ route('admin.notifications', ['filter' => 'unread']) }}">Unread ({{ $unread }})</a></li>

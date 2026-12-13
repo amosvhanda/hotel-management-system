@@ -147,7 +147,13 @@ class Booking extends Model
 
     /**
      * How many rooms of this room type are still free for the whole stay.
-     * Counts the rooms reserved by overlapping bookings, not just the rooms already assigned.
+     *
+     * Rule: a stay needs a free room on EVERY night. We take the busiest night
+     * in the range (peak concurrent rooms booked) and subtract that from the
+     * active room-number count. Unpaid pending bookings still block dates —
+     * they are released on Paynow cancel/fail, guest/admin cancel, or the
+     * online-hold expiry command. Cancelled bookings do not count (their
+     * room_booked_dates rows are deleted).
      */
     public static function availableRooms(int $roomId, string $checkIn, string $checkOut, ?int $ignoreBookingId = null): int
     {
@@ -159,20 +165,18 @@ class Booking extends Model
 
         $nights = static::nightsBetween($checkIn, $checkOut);
 
-        $overlappingIds = RoomBookedDate::where('room_id', $roomId)
-            ->whereIn('book_date', $nights)
-            ->when($ignoreBookingId, fn ($q) => $q->where('booking_id', '!=', $ignoreBookingId))
-            ->distinct()
-            ->pluck('booking_id');
+        if ($nights === []) {
+            return 0;
+        }
 
-        $reserved = static::whereIn('id', $overlappingIds)->sum('number_of_rooms');
+        $peak = static::peakReservedRooms([$roomId], $nights, $ignoreBookingId)[$roomId] ?? 0;
 
-        return max(0, (int) $room->room_numbers_count - (int) $reserved);
+        return max(0, (int) $room->room_numbers_count - $peak);
     }
 
     /**
-     * Availability for many room types at once (three queries in total, however many rooms).
-     * Same rule as availableRooms(): active room numbers minus rooms reserved by overlapping bookings.
+     * Availability for many room types at once.
+     * Same peak-night rule as availableRooms().
      *
      * @param  array<int,int>  $roomIds
      * @return array<int,int>  room id => rooms still free for the whole stay
@@ -190,26 +194,74 @@ class Booking extends Model
             ->get()
             ->pluck('room_numbers_count', 'id');
 
-        $pairs = RoomBookedDate::whereIn('room_id', $roomIds)
-            ->whereIn('book_date', $nights)
-            ->select('room_id', 'booking_id')
-            ->distinct()
-            ->get();
-
-        $roomsPerBooking = static::whereIn('id', $pairs->pluck('booking_id')->unique())
-            ->pluck('number_of_rooms', 'id');
-
-        $reserved = [];
-        foreach ($pairs as $pair) {
-            $reserved[$pair->room_id] = ($reserved[$pair->room_id] ?? 0) + (int) ($roomsPerBooking[$pair->booking_id] ?? 0);
-        }
+        $peaks = $nights === []
+            ? []
+            : static::peakReservedRooms($roomIds, $nights);
 
         $map = [];
         foreach ($roomIds as $id) {
-            $map[$id] = max(0, (int) ($totals[$id] ?? 0) - (int) ($reserved[$id] ?? 0));
+            $map[$id] = max(0, (int) ($totals[$id] ?? 0) - (int) ($peaks[$id] ?? 0));
         }
 
         return $map;
+    }
+
+    /**
+     * Peak rooms reserved on any single night in the stay, per room type.
+     *
+     * @param  array<int,int>  $roomIds
+     * @param  array<int,string>  $nights
+     * @return array<int,int>  room id => peak reserved rooms
+     */
+    protected static function peakReservedRooms(array $roomIds, array $nights, ?int $ignoreBookingId = null): array
+    {
+        $pairs = RoomBookedDate::query()
+            ->whereIn('room_id', $roomIds)
+            ->whereIn('book_date', $nights)
+            ->when($ignoreBookingId, fn ($q) => $q->where('booking_id', '!=', $ignoreBookingId))
+            ->get(['room_id', 'booking_id', 'book_date']);
+
+        if ($pairs->isEmpty()) {
+            return array_fill_keys($roomIds, 0);
+        }
+
+        $roomsPerBooking = static::query()
+            ->whereIn('id', $pairs->pluck('booking_id')->unique())
+            ->where('status', '!=', self::STATUS_CANCELLED)
+            ->pluck('number_of_rooms', 'id');
+
+        // room_id => book_date => booking_id => rooms (dedupe a booking once per night)
+        $byRoomNight = [];
+        foreach ($pairs as $pair) {
+            $rooms = (int) ($roomsPerBooking[$pair->booking_id] ?? 0);
+            if ($rooms < 1) {
+                continue;
+            }
+            $byRoomNight[$pair->room_id][$pair->book_date][$pair->booking_id] = $rooms;
+        }
+
+        $peaks = array_fill_keys($roomIds, 0);
+        foreach ($byRoomNight as $roomId => $nightsMap) {
+            $peak = 0;
+            foreach ($nightsMap as $bookingRooms) {
+                $peak = max($peak, array_sum($bookingRooms));
+            }
+            $peaks[$roomId] = $peak;
+        }
+
+        return $peaks;
+    }
+
+    /** Unpaid online (Paynow / EcoCash) holds that have outlived the configured wait. */
+    public function scopeExpiredOnlineHolds($query, ?\Carbon\CarbonInterface $before = null)
+    {
+        $before ??= now()->subMinutes(max(1, (int) config('hotel.online_payment_hold_minutes', 30)));
+
+        return $query
+            ->where('status', self::STATUS_PENDING)
+            ->where('payment_status', 0)
+            ->whereIn('payment_method', ['Paynow', 'EcoCash'])
+            ->where('created_at', '<=', $before);
     }
 
     /**

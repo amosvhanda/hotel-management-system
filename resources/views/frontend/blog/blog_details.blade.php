@@ -98,7 +98,7 @@
 
             
             <div class="col-lg-12 col-md-12">
-                <button type="submit" class="default-btn btn-bg-three">
+                <button type="submit" class="hms-btn">
                     Post A Comment
                 </button>
             </div>

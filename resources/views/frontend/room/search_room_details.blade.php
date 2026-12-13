@@ -124,7 +124,7 @@
 
 
         <div class="col-lg-12 col-md-12">
-            <button type="submit" class="default-btn btn-bg-three border-radius-5">
+            <button type="submit" class="hms-btn hms-btn--block">
                 Book Now
             </button>
         </div>
@@ -198,7 +198,7 @@
 {{-- Phones: price + jump to the booking form, always in reach --}}
 <div class="hms-book-bar" role="region" aria-label="Book this room">
     <div><strong>{{ App\Models\SiteSetting::current()->formatMoney($roomdetails->price, 0) }}</strong> <span>/ night</span></div>
-    <a href="#book" class="default-btn btn-bg-one border-radius-5">Book this room</a>
+    <a href="#book" class="hms-btn hms-btn--sm">Book this room</a>
 </div>
 
 <!-- Room Details Other -->

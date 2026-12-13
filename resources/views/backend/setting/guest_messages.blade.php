@@ -1,12 +1,13 @@
 @extends('admin.admin_dashboard')
 @section('admin')
 <div class="page-content">
-    <div class="page-breadcrumb d-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Guest messages</div>
-        <div class="ms-auto"><a href="{{ route('system.messages') }}" class="btn btn-sm btn-outline-primary"><i class="bx bx-list-ul"></i> Message log</a></div>
-    </div>
+    
+@php
+    $hmsPageActions = '<a href="'.route('system.messages').'" class="btn btn-sm btn-outline-primary"><i class="bx bx-list-ul"></i> Message log</a>';
+@endphp
+@include('admin.partials.page_header', ['title' => 'Guest messages', 'actions' => $hmsPageActions])
 
-    <p class="text-secondary">Emails go out in the background. Each one is sent once per booking. Placeholders you can use:
+<p class="text-secondary">Emails go out in the background. Each one is sent once per booking. Placeholders you can use:
         <code>{guest}</code> <code>{room}</code> <code>{check_in}</code> <code>{check_out}</code> <code>{nights}</code> <code>{guests}</code>
         <code>{total}</code> <code>{payment}</code> <code>{code}</code> <code>{summary}</code> <code>{hotel}</code> <code>{hotel_phone}</code> <code>{hotel_address}</code>.
         Emails need working SMTP (Settings → SMTP Setting).</p>

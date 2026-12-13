@@ -8,22 +8,10 @@
  </style>
 
 <div class="page-content">
-				<!--breadcrumb-->
-				<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-					<div class="breadcrumb-title pe-3">Add Roles in Permission </div>
-					<div class="ps-3">
-						<nav aria-label="breadcrumb">
-							<ol class="breadcrumb mb-0 p-0">
-								<li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-								</li>
-								<li class="breadcrumb-item active" aria-current="page">Add Roles in Permission</li>
-							</ol>
-						</nav>
-					</div>
-					 
-				</div>
-				<!--end breadcrumb-->
-				<div class="container">
+				
+@include('admin.partials.page_header', ['title' => 'Add roles in Permission'])
+
+<div class="container">
 					<div class="main-body">
 						<div class="row">
 						 
@@ -91,7 +79,7 @@
                  
                     <div class="col-md-12">
                         <div class="d-md-flex d-grid align-items-center gap-3">
-                            <button type="submit" class="btn btn-primary px-4">Save role permissions</button>
+                            <div class="hms-form-actions w-100"><button type="submit" class="btn btn-primary px-4">Save role permissions</button></div>
                             
                         </div>
                     </div>

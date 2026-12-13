@@ -95,7 +95,7 @@ class BookingController extends Controller
             session()->put('url.intended', route('checkout'));
 
             return redirect()->route('login')
-                ->with($this->alert('Your room is held in this session. Log in or create an account to finish booking.', 'info'));
+                ->with($this->alert('Sign in or create an account to finish booking. The room is reserved only when you confirm at checkout.', 'info'));
         }
 
         return redirect()->route('checkout');
@@ -135,13 +135,6 @@ class BookingController extends Controller
 
         $room = Room::findOrFail($book_data['room_id']);
 
-        if (Booking::availableRooms($room->id, $book_data['check_in'], $book_data['check_out']) < $book_data['number_of_rooms']) {
-            Session::forget('book_date');
-
-            return redirect()->route('froom.all')
-                ->with($this->alert('Those rooms were just booked by someone else. Please pick other dates.', 'error'));
-        }
-
         if ($payOnline && ! $paynow->configured()) {
             return back()->withInput()
                 ->with($this->alert('Online payment is not available right now. Please choose cash and pay when you arrive.', 'error'));
@@ -152,38 +145,56 @@ class BookingController extends Controller
         $discount = round(($room->discount / 100) * $subtotal, 2);
         $total = $subtotal - $discount;
 
-        // Booking and its blocked dates are saved together, before any payment redirect.
-        $booking = DB::transaction(function () use ($request, $book_data, $room, $nights, $subtotal, $discount, $total) {
-            $booking = Booking::create([
-                'rooms_id'        => $room->id,
-                'user_id'         => Auth::id(),
-                'check_in'        => $book_data['check_in'],
-                'check_out'       => $book_data['check_out'],
-                'persion'         => $book_data['persion'],
-                'number_of_rooms' => $book_data['number_of_rooms'],
-                'total_night'     => $nights,
-                'actual_price'    => $room->price,
-                'subtotal'        => $subtotal,
-                'discount'        => $discount,
-                'total_price'     => $total,
-                'payment_method'  => ['COD' => 'COD', 'ecocash' => 'EcoCash', 'paynow' => 'Paynow'][$request->payment_method],
-                'transation_id'   => '',
-                'payment_status'  => 0,
-                'name'            => $request->name,
-                'email'           => $request->email,
-                'phone'           => $request->phone,
-                'country'         => $request->country,
-                'state'           => $request->state,
-                'zip_code'        => $request->zip_code,
-                'address'         => $request->address,
-                'code'            => Booking::generateCode(),
-                'status'          => Booking::STATUS_PENDING,
-            ]);
+        // Lock the room row, re-check stock, then write booking + blocked nights together.
+        // That stops two guests from taking the last room at the same moment.
+        try {
+            $booking = DB::transaction(function () use ($request, $book_data, $room, $nights, $subtotal, $discount, $total) {
+                Room::whereKey($room->id)->lockForUpdate()->firstOrFail();
 
-            $booking->syncBookedDates();
+                if (Booking::availableRooms($room->id, $book_data['check_in'], $book_data['check_out']) < (int) $book_data['number_of_rooms']) {
+                    throw new \RuntimeException('sold_out');
+                }
 
-            return $booking;
-        });
+                $booking = Booking::create([
+                    'rooms_id'        => $room->id,
+                    'user_id'         => Auth::id(),
+                    'check_in'        => $book_data['check_in'],
+                    'check_out'       => $book_data['check_out'],
+                    'persion'         => $book_data['persion'],
+                    'number_of_rooms' => $book_data['number_of_rooms'],
+                    'total_night'     => $nights,
+                    'actual_price'    => $room->price,
+                    'subtotal'        => $subtotal,
+                    'discount'        => $discount,
+                    'total_price'     => $total,
+                    'payment_method'  => ['COD' => 'COD', 'ecocash' => 'EcoCash', 'paynow' => 'Paynow'][$request->payment_method],
+                    'transation_id'   => '',
+                    'payment_status'  => 0,
+                    'name'            => $request->name,
+                    'email'           => $request->email,
+                    'phone'           => $request->phone,
+                    'country'         => $request->country,
+                    'state'           => $request->state,
+                    'zip_code'        => $request->zip_code,
+                    'address'         => $request->address,
+                    'code'            => Booking::generateCode(),
+                    'status'          => Booking::STATUS_PENDING,
+                ]);
+
+                $booking->syncBookedDates();
+
+                return $booking;
+            });
+        } catch (\RuntimeException $e) {
+            if ($e->getMessage() !== 'sold_out') {
+                throw $e;
+            }
+
+            Session::forget('book_date');
+
+            return redirect()->route('froom.all')
+                ->with($this->alert('Those rooms were just booked by someone else. Please pick other dates.', 'error'));
+        }
 
         Session::forget('book_date');
 
@@ -193,7 +204,7 @@ class BookingController extends Controller
             $result = $paynow->start($booking, $phone, $request->payment_method);
 
             if (! $result['ok']) {
-                // Release the dates so the failed attempt doesn't block the room.
+                // Never started payment — remove the booking so dates are free again.
                 $booking->bookedDates()->delete();
                 $booking->delete();
 

@@ -26,7 +26,10 @@
                         @endif
                     @endforeach
                 </ul>
-                <a href="{{ route('froom.all') }}" class="hms-text-link mt-4">View rooms</a>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a href="{{ route('froom.all') }}" class="hms-btn">View rooms</a>
+                    <a href="{{ route('contact.us') }}" class="hms-btn hms-btn--secondary">Contact us</a>
+                </div>
             </div>
             <div class="col-lg-6">
                 <div class="row g-4">

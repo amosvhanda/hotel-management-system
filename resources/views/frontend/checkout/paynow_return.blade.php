@@ -3,10 +3,15 @@
 @section('main')
 
 @php
+    $site = \App\Models\SiteSetting::current();
     $paid = (int) $booking->payment_status === 1;
     $failed = ! $paid && in_array(strtolower((string) $booking->paynow_status), ['cancelled', 'failed'], true);
     $wallet = $booking->payment_method === 'Paynow' ? 'Paynow' : 'EcoCash';
     $viaPhone = $booking->payment_method !== 'Paynow';
+    $waDigits = $site->whatsappDigits();
+    $wa = $waDigits
+        ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode('Hello, I would like to ask about a stay at ' . $site->name . '.')
+        : null;
 @endphp
 
 @include('frontend.body.page_head', ['title' => 'Booking #'.$booking->code, 'class' => 'hms-page-head--booking'])
@@ -50,13 +55,19 @@
 
             <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
                 @if ($failed)
-                    <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Book Again</a>
+                    <a href="{{ route('froom.all') }}" class="hms-btn">Book Again</a>
+                    @if ($wa)
+                        <a href="{{ $wa }}" class="hms-btn hms-btn--secondary" target="_blank" rel="noopener">WhatsApp</a>
+                    @endif
                 @else
-                    <a href="{{ route('user.booking') }}" class="default-btn btn-bg-one border-radius-5">View My Bookings</a>
+                    <a href="{{ route('user.booking') }}" class="hms-btn">View My Bookings</a>
                     @if ($paid)
-                        <a href="{{ route('user.invoice', $booking->id) }}" class="btn btn-outline-dark px-4"><i class="bx bx-download"></i> Invoice</a>
+                        <a href="{{ route('user.invoice', $booking->id) }}" class="hms-btn hms-btn--secondary"><i class="bx bx-download"></i> Invoice</a>
                     @else
-                        <a href="{{ route('paynow.return', $booking->id) }}" class="btn btn-outline-dark px-4">Check again</a>
+                        <a href="{{ route('paynow.return', $booking->id) }}" class="hms-btn hms-btn--secondary">Check again</a>
+                    @endif
+                    @if ($wa)
+                        <a href="{{ $wa }}" class="hms-btn hms-btn--secondary" target="_blank" rel="noopener">WhatsApp</a>
                     @endif
                 @endif
             </div>

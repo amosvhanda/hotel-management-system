@@ -47,7 +47,7 @@
                                  class="hms-profile-preview">
                         </div>
                         <div class="col-12">
-                            <button type="submit" class="default-btn btn-bg-one border-radius-5">Save profile</button>
+                            <button type="submit" class="hms-btn">Save profile</button>
                         </div>
                     </form>
                 </div>

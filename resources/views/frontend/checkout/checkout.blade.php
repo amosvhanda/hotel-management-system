@@ -18,6 +18,7 @@
 
 <section class="checkout-area pt-100 pb-70">
     <div class="container">
+        <ul class="hms-steps"><li class="is-active"><span class="hms-steps__num">1</span> Guest</li><li class="is-active"><span class="hms-steps__num">2</span> Payment</li><li><span class="hms-steps__num">3</span> Confirm</li></ul>
         <form method="POST" action="{{ route('checkout.store') }}" id="checkoutForm" novalidate>
             @csrf
             <div class="row">
@@ -112,7 +113,7 @@
                         </div>
                         @endif
 
-                        <button type="submit" class="default-btn btn-bg-one border-radius-5 w-100 mt-4" id="placeOrder">
+                        <button type="submit" class="hms-btn hms-btn--block mt-4" id="placeOrder">
                             Confirm Booking · {{ $money($total) }}
                         </button>
                         <p class="hms-secure text-center"><i class="bx bx-lock-alt"></i> Your details are only used for this reservation.</p>

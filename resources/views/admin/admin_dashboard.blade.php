@@ -10,12 +10,9 @@
 	<!-- jQuery first, so inline scripts inside pages can use it -->
 	<script src="{{asset('backend/assets/js/jquery.min.js')}}"></script>
 
-
-	
 	<!--favicon-->
 	@include('partials.favicons')
-	<!--plugins--> 
-	<link href="{{asset('backend/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css')}}" rel="stylesheet"/>
+	<!--plugins-->
 	<link href="{{asset('backend/assets/plugins/simplebar/css/simplebar.css')}}" rel="stylesheet" />
 	<link href="{{asset('backend/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css')}}" rel="stylesheet" />
 	<link href="{{asset('backend/assets/plugins/metismenu/css/metisMenu.min.css')}}" rel="stylesheet"/>
@@ -25,7 +22,6 @@
 	<!-- Bootstrap CSS -->
 	<link href="{{asset('backend/assets/css/bootstrap.min.css')}}" rel="stylesheet">
 	<link href="{{asset('backend/assets/css/bootstrap-extended.css')}}" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 	<link href="{{asset('backend/assets/css/app.css')}}" rel="stylesheet">
 	<link href="{{asset('backend/assets/css/icons.css')}}" rel="stylesheet">
@@ -33,21 +29,13 @@
 	<link rel="stylesheet" href="{{asset('backend/assets/css/dark-theme.css')}}"/>
 	<link rel="stylesheet" href="{{asset('backend/assets/css/semi-dark.css')}}"/>
 	<link rel="stylesheet" href="{{asset('backend/assets/css/header-colors.css')}}"/>
-	<!-- toastr CSS -->
 	<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/toastr.css') }}">
-   <!-- toastr CSS -->
+	<link href="{{asset('backend/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />
 
-	<!-- dataTables CSS -->
-   <link href="{{asset('backend/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />	
-   <!-- dataTables CSS --> 
-
-	<link href="{{ asset('hms-tokens.css') }}?v=2" rel="stylesheet" />
+	<link href="{{ asset('hms-tokens.css') }}?v=3" rel="stylesheet" />
 	<link href="{{ asset('backend/assets/css/hms-admin.css') }}?v=3" rel="stylesheet" />
-	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=13" rel="stylesheet" />
+	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=14" rel="stylesheet" />
 	@include('partials.theme-vars')
-	<meta name="csrf-token" content="{{ csrf_token() }}">
-	<!-- jQuery first, so inline scripts inside pages can use it -->
-	<script src="{{asset('backend/assets/js/jquery.min.js')}}"></script>
 	<title>@yield('title', 'Admin') | {{ App\Models\SiteSetting::current()->name }}</title>
 </head>
 
@@ -68,9 +56,7 @@
 		<!--start overlay-->
 		 <div class="overlay toggle-icon"></div>
 		<!--end overlay-->
-		<!--Start Back To Top Button-->
-		  <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
-		<!--End Back To Top Button-->
+		<a href="#top" class="back-to-top" aria-label="Back to top"><i class='bx bxs-up-arrow-alt'></i></a>
 		@include('admin.body.footer')
 	</div>
 	<!--end wrapper-->
@@ -92,8 +78,6 @@
 	<script src="{{asset('backend/assets/plugins/simplebar/js/simplebar.min.js')}}"></script>
 	<script src="{{asset('backend/assets/plugins/metismenu/js/metisMenu.min.js')}}"></script>
 	<script src="{{asset('backend/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js')}}"></script>
-	<script src="{{asset('backend/assets/plugins/vectormap/jquery-jvectormap-2.0.2.min.js')}}"></script>
-    <script src="{{asset('backend/assets/plugins/vectormap/jquery-jvectormap-world-mill-en.js')}}"></script>
 	<script src="{{asset('backend/assets/plugins/chartjs/js/chart.js')}}"></script>
 	<!--app JS-->
 	<script src="{{asset('backend/assets/js/app.js')}}"></script>

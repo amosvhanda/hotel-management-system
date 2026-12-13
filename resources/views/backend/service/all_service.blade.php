@@ -3,26 +3,13 @@
 
 <div class="page-content">
 
-    <!-- Breadcrumb -->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">All Services</div>
-<div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}"><i class="bx bx-home-alt"></i></a></li>
-                    <li class="breadcrumb-item active" aria-current="page">All Services</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="ms-auto">
-            <a href="{{ route('add.service') }}" class="btn btn-primary px-4">Add Service</a>
-        </div>
-    </div>
-    <!-- End Breadcrumb -->
+    
+@php
+    $hmsPageActions = '<a href="'.route('add.service').'" class="btn btn-primary">Add service</a>';
+@endphp
+@include('admin.partials.page_header', ['title' => 'All Services', 'actions' => $hmsPageActions])
 
-    <hr/>
-
-    <div class="card">
+<div class="card">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="example" class="table align-middle hms-table" style="width:100%">

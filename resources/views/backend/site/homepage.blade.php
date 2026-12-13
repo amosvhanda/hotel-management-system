@@ -5,19 +5,10 @@
 @php($value = fn ($key) => old($key, $home[$key] ?? \App\Models\SiteSetting::HOME_DEFAULTS[$key] ?? ''))
 
 <div class="page-content">
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Homepage</div>
-        <div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Homepage</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
+    
+@include('admin.partials.page_header', ['title' => 'Homepage'])
 
-    <div class="container">
+<div class="container">
         <div class="main-body">
             <div class="row">
                 <div class="col-lg-8">
@@ -184,7 +175,7 @@
                                 <div class="row">
                                     <div class="col-sm-3"></div>
                                     <div class="col-sm-9">
-                                        <button type="submit" class="btn btn-primary px-4">Save homepage</button>
+                                        <div class="hms-form-actions"><button type="submit" class="btn btn-primary px-4">Save homepage</button></div>
                                     </div>
                                 </div>
                             </div>

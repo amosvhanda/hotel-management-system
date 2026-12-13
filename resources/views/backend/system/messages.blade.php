@@ -1,12 +1,10 @@
 @extends('admin.admin_dashboard')
 @section('admin')
 <div class="page-content">
-    <div class="page-breadcrumb d-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Guest messages</div>
-        <div class="ms-auto text-secondary small">{{ $waiting }} waiting to send</div>
-    </div>
+    
+@include('admin.partials.page_header', ['title' => 'Guest messages'])
 
-    <div class="card">
+<div class="card">
         <div class="card-body">
             <h6>Failed — needs attention</h6>
             @if ($failedJobs->isEmpty())

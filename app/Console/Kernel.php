@@ -14,6 +14,9 @@ class Kernel extends ConsoleKernel
     {
         // Guest reminders (pre-arrival, check-in day, rate your stay). Hotel time zone.
         $schedule->command('guests:send-messages')->everyFifteenMinutes()->withoutOverlapping();
+
+        // Free rooms blocked by abandoned Paynow / EcoCash checkouts (default 30 min hold).
+        $schedule->command('bookings:release-expired-holds')->everyFiveMinutes()->withoutOverlapping();
     }
 
     /**

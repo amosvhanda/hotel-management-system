@@ -2,22 +2,10 @@
 @section('admin') 
 
 <div class="page-content">
-				<!--breadcrumb-->
-				<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-					<div class="breadcrumb-title pe-3">Edit Permission </div>
-					<div class="ps-3">
-						<nav aria-label="breadcrumb">
-							<ol class="breadcrumb mb-0 p-0">
-								<li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-								</li>
-								<li class="breadcrumb-item active" aria-current="page">Edit Permission</li>
-							</ol>
-						</nav>
-					</div>
-					 
-				</div>
-				<!--end breadcrumb-->
-				<div class="container">
+				
+@include('admin.partials.page_header', ['title' => 'Edit Permission'])
+
+<div class="container">
 					<div class="main-body">
 						<div class="row">
 						 
@@ -51,7 +39,7 @@
             <option value="Tesimonial" {{ $permission->group_name == 'Tesimonial' ? 'selected' : '' }}>Tesimonial</option>
             <option value="Blog" {{ $permission->group_name == 'Blog' ? 'selected' : '' }}>Blog</option>
             <option value="Manage Comment" {{ $permission->group_name == 'Manage Comment' ? 'selected' : '' }}>Manage Comment</option>
-            <option value="Booking Report" {{ $permission->group_name == 'Booking Report' ? 'selected' : '' }}>Booking Report </option>
+            <option value="Booking Report" {{ $permission->group_name == 'Booking Report' ? 'selected' : '' }}>New search</option>
             <option value="Hotel Gallery" {{ $permission->group_name == 'Hotel Gallery' ? 'selected' : '' }}>Hotel Gallery </option>
             <option value="Contact Message" {{ $permission->group_name == 'Contact Message' ? 'selected' : '' }}>Contact Message </option>
             <option value="Role and Permission" {{ $permission->group_name == 'Role and Permission' ? 'selected' : '' }}>Role and Permission </option>
@@ -63,7 +51,7 @@
                  
                     <div class="col-md-12">
                         <div class="d-md-flex d-grid align-items-center gap-3">
-                            <button type="submit" class="btn btn-primary px-4">Save changes</button>
+                            <div class="hms-form-actions w-100"><button type="submit" class="btn btn-primary px-4">Save changes</button></div>
                             
                         </div>
                     </div>

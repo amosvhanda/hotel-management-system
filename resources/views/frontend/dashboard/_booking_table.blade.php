@@ -3,11 +3,11 @@
     <div class="hms-empty hms-empty--brand hms-empty--compact">
         <img src="{{ $site->logo_url }}" alt="{{ $site->name }}" class="hms-empty__logo">
         <p class="mb-0">No bookings yet. Your reservations will appear here.</p>
-        <div class="mt-3"><a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Browse rooms</a></div>
+        <div class="mt-3"><a href="{{ route('froom.all') }}" class="hms-btn">Browse rooms</a></div>
     </div>
 @else
     <div class="table-responsive">
-        <table class="hms-table hms-table--cards">
+        <table class="hms-table hms-table--cards hms-booking-cards">
             <thead>
                 <tr>
                     <th>Booking</th>

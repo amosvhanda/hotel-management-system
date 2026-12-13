@@ -79,7 +79,7 @@
                             <li class="nav-item hms-nav-account"><a href="{{ route('register') }}" class="nav-link">Create account</a></li>
                         @endauth
                         <li class="nav-item-btn">
-                            <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Book Now</a>
+                            <a href="{{ route('froom.all') }}" class="hms-btn hms-btn--sm">Book Now</a>
                         </li>
                     </ul>
 
@@ -87,7 +87,7 @@
                         <button type="button" class="hms-theme" aria-pressed="false" aria-label="Switch to dark mode">
                             <i class="bx bx-moon" aria-hidden="true"></i>
                         </button>
-                        <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Book Now</a>
+                        <a href="{{ route('froom.all') }}" class="hms-btn hms-btn--sm">Book Now</a>
                     </div>
                 </div>
             </nav>

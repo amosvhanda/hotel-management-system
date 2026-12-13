@@ -83,7 +83,7 @@
                     <div class="footer-widget">
                         <h3>Plan Your Stay</h3>
                         <p>{{ $setting->home('footer_plan') }}</p>
-                        <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5 mt-2">Check Availability</a>
+                        <a href="{{ route('froom.all') }}" class="hms-btn mt-2">Check Availability</a>
                         <p class="mt-3 mb-1" style="opacity:.85;font-size:13px">
                             <strong>Demo logins</strong> — guest
                             <code style="color:#c9b88a">{{ config('demo.guest_email') }}</code>

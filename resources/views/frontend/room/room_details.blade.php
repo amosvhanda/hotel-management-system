@@ -60,7 +60,7 @@
                                 </div>
 
                                 <div class="col-lg-12 col-md-12">
-                                    <button type="submit" class="default-btn btn-bg-three border-radius-5">
+                                    <button type="submit" class="hms-btn hms-btn--block">
                                         Check availability
                                     </button>
                                 </div>
@@ -93,8 +93,8 @@
                         <ul>
                             
                             <li>
-                               <b> Basic : {{ \App\Models\SiteSetting::current()->formatMoney($roomdetails->price) }}/Night/Room</b>
-                            </li> 
+                                <b>{{ $site->formatMoney($roomdetails->price) }} per night</b>
+                            </li>
                          
                         </ul>
                     </div>
@@ -132,12 +132,6 @@
 </div>
 <!-- Room Details Area End -->
 
-
-{{-- Phones: price + jump to the booking form, always in reach --}}
-<div class="hms-book-bar" role="region" aria-label="Book this room">
-    <div><strong>{{ App\Models\SiteSetting::current()->formatMoney($roomdetails->price, 0) }}</strong> <span>/ night</span></div>
-    <a href="#book" class="default-btn btn-bg-one border-radius-5">Check dates</a>
-</div>
 
 <!-- Room Details Other -->
 <div class="room-details-other pb-70">
@@ -195,7 +189,12 @@
 </div>
 <!-- Room Details Other End -->
 
-
-
+<div class="hms-sticky-book">
+  <div>
+    <strong>{{ $site->formatMoney($roomdetails->price) }}</strong>
+    <small>per night</small>
+  </div>
+  <a href="#book" class="hms-btn hms-btn--sm">Check dates</a>
+</div>
 
 @endsection

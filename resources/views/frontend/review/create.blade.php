@@ -48,8 +48,8 @@
                         </div>
 
                         <div class="d-flex gap-2 flex-wrap">
-                            <button type="submit" class="default-btn btn-bg-one border-radius-5">Send review</button>
-                            <a href="{{ route('user.booking') }}" class="btn btn-outline-dark px-4">Back to my bookings</a>
+                            <button type="submit" class="hms-btn">Send review</button>
+                            <a href="{{ route('user.booking') }}" class="hms-btn hms-btn--secondary">Back to my bookings</a>
                         </div>
                     </form>
                 </div>

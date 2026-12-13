@@ -1,10 +1,12 @@
 @extends('frontend.main_master')
+@section('title', 'Journal')
 @section('main')
 
 @php($site = App\Models\SiteSetting::current())
 @include('frontend.body.page_head', [
     'kicker' => $site->home('journal_kicker'),
     'title' => $site->home('journal_title'),
+    'lead' => 'Notes from the hotel — places to eat nearby, conference tips, and stay guides.',
 ])
 
     <div class="blog-style-area hms-band hms-band--paper">

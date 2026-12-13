@@ -28,6 +28,11 @@
             </div>
 
             <div class="col-lg-9">
+                <div class="hms-summary-strip">
+                    <div class="hms-summary-strip__item"><small>Upcoming</small><strong>{{ $summary['upcoming'] }}</strong></div>
+                    <div class="hms-summary-strip__item"><small>Past</small><strong>{{ $summary['past'] }}</strong></div>
+                    <div class="hms-summary-strip__item"><small>Cancelled</small><strong>{{ $summary['cancelled'] ?? 0 }}</strong></div>
+                </div>
                 @if ($nextStay)
                     @php($roomName = $nextStay->room?->type?->name ?? 'Room')
                     @php($roomImg = $nextStay->room?->image ? url('upload/roomimg/' . $nextStay->room->image) : null)
@@ -51,13 +56,13 @@
                                     <div><small>Check-out</small><strong>{{ \Carbon\Carbon::parse($nextStay->check_out)->format('D, d M Y') }}</strong></div>
                                 </div>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="{{ route('user.invoice', $nextStay->id) }}" class="default-btn btn-bg-one border-radius-5">Invoice</a>
-                                    <a href="{{ route('user.booking') }}" class="default-btn btn-bg-two border-radius-5">All bookings</a>
+                                    <a href="{{ route('user.invoice', $nextStay->id) }}" class="hms-btn">Invoice</a>
+                                    <a href="{{ route('user.booking') }}" class="hms-btn hms-btn--secondary">All bookings</a>
                                     @if ($nextStay->guestCanCancel())
                                         <form method="POST" action="{{ route('user.booking.cancel', $nextStay->id) }}" class="d-inline"
                                               onsubmit="return confirm('Cancel booking #{{ $nextStay->code }}?');">
                                             @csrf
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                            <button type="submit" class="hms-btn hms-btn--danger hms-btn--sm">Cancel</button>
                                         </form>
                                     @endif
                                 </div>
@@ -70,11 +75,11 @@
                         <h3>No upcoming stay yet</h3>
                         <p>Browse rooms, pick your dates, and confirm online. Pay with Paynow, EcoCash, or cash on arrival.</p>
                         <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
-                            <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Browse rooms</a>
+                            <a href="{{ route('froom.all') }}" class="hms-btn">Browse rooms</a>
                             @if ($wa)
-                                <a href="{{ $wa }}" class="default-btn btn-bg-two border-radius-5" target="_blank" rel="noopener">WhatsApp</a>
+                                <a href="{{ $wa }}" class="hms-btn hms-btn--secondary" target="_blank" rel="noopener">WhatsApp</a>
                             @endif
-                            <a href="{{ route('contact.us') }}" class="btn btn-sm btn-outline-dark">Contact</a>
+                            <a href="{{ route('contact.us') }}" class="hms-btn hms-btn--ghost hms-btn--sm">Contact</a>
                         </div>
                     </div>
                 @endif

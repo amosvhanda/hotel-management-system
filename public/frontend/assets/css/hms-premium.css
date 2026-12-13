@@ -1356,3 +1356,213 @@ html.theme-dark .hms-filters .nice-select .option { color: var(--hms-ink); }
 .hms-chip input:checked + span { background: var(--hms-canopy); border-color: var(--hms-canopy); color: #f4f3ec; }
 .hms-chip input:focus-visible + span { outline: 2px solid var(--hms-leaf); outline-offset: 2px; }
 html.theme-dark .hms-chip input:checked + span { background: #2f5d3f; border-color: #2f5d3f; }
+
+/* ==========================================================================
+   UI polish — button system + form rhythm + checkout steps
+   ========================================================================== */
+.hms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--hms-canopy);
+    color: var(--hms-primary-text) !important;
+    font-family: var(--hms-text);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color .2s var(--hms-ease), border-color .2s var(--hms-ease), color .2s var(--hms-ease), transform .15s var(--hms-ease);
+}
+.hms-btn:hover { background: var(--hms-leaf); color: var(--hms-primary-text) !important; transform: translateY(-1px); }
+.hms-btn:active { transform: translateY(0); }
+.hms-btn:disabled, .hms-btn.is-disabled { opacity: .55; pointer-events: none; }
+.hms-btn--secondary {
+    background: transparent;
+    border-color: var(--hms-line-strong);
+    color: var(--hms-ink) !important;
+}
+.hms-btn--secondary:hover { background: var(--hms-soft); border-color: var(--hms-line-strong); color: var(--hms-ink) !important; }
+.hms-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--hms-canopy) !important;
+    min-height: 40px;
+    padding: 8px 12px;
+}
+.hms-btn--ghost:hover { background: var(--hms-soft); color: var(--hms-canopy) !important; }
+.hms-btn--danger {
+    background: transparent;
+    border-color: var(--hms-bad-line);
+    color: var(--hms-bad) !important;
+}
+.hms-btn--danger:hover { background: var(--hms-bad); border-color: var(--hms-bad); color: #fff !important; }
+.hms-btn--block { width: 100%; }
+.hms-btn--sm { min-height: 36px; padding: 6px 14px; font-size: 13.5px; }
+
+/* Legacy ThemeForest buttons → same system */
+.default-btn, .btn-bg-one, .btn-bg-three {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px !important;
+    background-color: var(--hms-canopy) !important;
+    color: var(--hms-primary-text) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    letter-spacing: .01em;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+}
+.default-btn::before, .default-btn::after,
+.btn-bg-one::before, .btn-bg-one::after,
+.btn-bg-three::before, .btn-bg-three::after { display: none !important; }
+.btn-bg-two, .default-btn.btn-bg-two {
+    background: transparent !important;
+    border-color: var(--hms-line-strong) !important;
+    color: var(--hms-ink) !important;
+}
+.btn-bg-two:hover, .default-btn.btn-bg-two:hover {
+    background: var(--hms-soft) !important;
+    color: var(--hms-ink) !important;
+}
+
+/* Form rhythm */
+.hms-card label, .checkout-area label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--hms-ink);
+    margin-bottom: .4rem;
+}
+.hms-card .form-control, .checkout-area .form-control,
+.hms-card .form-select, .checkout-area .form-select {
+    min-height: 46px;
+    border-radius: 6px;
+    border-color: var(--hms-line);
+    background: var(--hms-field);
+}
+.hms-card .form-control:focus, .checkout-area .form-control:focus {
+    border-color: var(--hms-leaf);
+    box-shadow: 0 0 0 .2rem var(--hms-focus);
+}
+
+/* Checkout steps */
+.hms-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+.hms-steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hms-muted-2);
+}
+.hms-steps li.is-active { color: var(--hms-ink); }
+.hms-steps li.is-done { color: var(--hms-ok); }
+.hms-steps__num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 13px;
+    background: var(--hms-soft);
+    color: var(--hms-muted);
+}
+.hms-steps li.is-active .hms-steps__num { background: var(--hms-canopy); color: var(--hms-primary-text); }
+.hms-steps li.is-done .hms-steps__num { background: var(--hms-ok-bg); color: var(--hms-ok); }
+
+/* Account summary strip */
+.hms-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.25rem;
+}
+.hms-summary-strip__item {
+    background: var(--hms-card);
+    border: 1px solid var(--hms-line);
+    border-radius: 8px;
+    padding: 16px 18px;
+}
+.hms-summary-strip__item small { display: block; color: var(--hms-muted); font-size: 13px; font-weight: 600; }
+.hms-summary-strip__item strong {
+    font-family: var(--hms-display);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--hms-ink);
+}
+@media (max-width: 767px) {
+    .hms-summary-strip { grid-template-columns: 1fr; }
+}
+
+/* Sticky mobile book bar */
+.hms-sticky-book {
+    display: none;
+}
+@media (max-width: 991px) {
+    .hms-sticky-book {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 90;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: var(--hms-card);
+        border-top: 1px solid var(--hms-line);
+        box-shadow: 0 -8px 24px rgba(20, 36, 27, .08);
+    }
+    .hms-sticky-book strong { font-size: 16px; }
+    .hms-sticky-book small { display: block; color: var(--hms-muted); font-size: 12px; }
+    body { padding-bottom: 76px; }
+}
+
+/* Guest booking cards (mobile) */
+@media (max-width: 767px) {
+    .hms-booking-cards thead { display: none; }
+    .hms-booking-cards tbody tr {
+        display: block;
+        border: 1px solid var(--hms-line);
+        border-radius: 8px;
+        background: var(--hms-card);
+        margin-bottom: 12px;
+        padding: 14px 16px;
+    }
+    .hms-booking-cards tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0 !important;
+        padding: .35rem 0 !important;
+    }
+    .hms-booking-cards tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--hms-muted);
+        font-size: 13px;
+    }
+}
+
+/* Review stars */
+.hms-stars { display: flex; gap: 6px; flex-direction: row-reverse; justify-content: flex-end; }
+.hms-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hms-stars label {
+    font-size: 28px; color: var(--hms-line-strong); cursor: pointer; line-height: 1;
+    transition: color .15s ease;
+}
+.hms-stars label:hover, .hms-stars label:hover ~ label,
+.hms-stars input:checked ~ label { color: var(--hms-sand); }

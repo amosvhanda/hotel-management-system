@@ -20,6 +20,14 @@
             'count' => $rooms->count(),
         ])
 
+        <p class="mb-3" id="results">
+            @if ($rooms->count())
+                <strong>{{ $rooms->count() }}</strong> {{ $rooms->count() === 1 ? 'room' : 'rooms' }} available for your dates.
+            @else
+                <span class="text-muted">No rooms match your dates and filters.</span>
+            @endif
+        </p>
+
         <div class="hms-room-grid">
             @forelse ($rooms as $item)
                 @include('frontend.room._tile', [
@@ -29,8 +37,9 @@
                 ])
             @empty
                 <div class="hms-empty">
-                    No rooms are free for those dates.
-                    <div class="mt-3"><a href="{{ route('froom.all') }}" class="hms-text-link">Try different dates</a></div>
+                    <p class="mb-2">No rooms are free for {{ \Carbon\Carbon::parse($checkIn)->format('d M') }} to {{ \Carbon\Carbon::parse($checkOut)->format('d M Y') }}.</p>
+                    <p class="text-muted mb-0">Adjust your dates above or browse all rooms.</p>
+                    <div class="mt-3"><a href="{{ route('froom.all') }}" class="hms-btn hms-btn--secondary">Browse all rooms</a></div>
                 </div>
             @endforelse
         </div>

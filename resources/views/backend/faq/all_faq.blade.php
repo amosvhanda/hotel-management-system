@@ -2,23 +2,13 @@
 @section('admin')
 
 <div class="page-content">
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">FAQ</div>
-<div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a></li>
-                    <li class="breadcrumb-item active" aria-current="page">FAQ</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="ms-auto">
-            <a href="{{ route('add.faq') }}" class="btn btn-primary px-5">Add question</a>
-        </div>
-    </div>
+    
+@php
+    $hmsPageActions = '<a href="'.route('add.faq').'" class="btn btn-primary">Add question</a>';
+@endphp
+@include('admin.partials.page_header', ['title' => 'FAQ', 'actions' => $hmsPageActions])
 
-    <hr>
-    <div class="card">
+<div class="card">
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table align-middle hms-table" style="width:100%">

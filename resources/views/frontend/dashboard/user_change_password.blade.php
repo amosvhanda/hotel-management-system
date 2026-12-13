@@ -35,7 +35,7 @@
                             <input type="password" name="new_password_confirmation" id="new_password_confirmation" class="form-control" required minlength="8">
                         </div>
                         <div class="col-12">
-                            <button type="submit" class="default-btn btn-bg-one border-radius-5">Save password</button>
+                            <button type="submit" class="hms-btn">Save password</button>
                         </div>
                     </form>
                 </div>

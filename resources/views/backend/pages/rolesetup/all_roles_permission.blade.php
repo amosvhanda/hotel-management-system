@@ -2,33 +2,13 @@
 @section('admin') 
 
 <div class="page-content"> 
-	<!--breadcrumb-->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-         
-        <div class="breadcrumb-title pe-3">All Roles Permission</div>
-<div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">All Roles Permission </li>
-                </ol>
-            </nav>
-        </div>
-        <div class="ms-auto">
-            <div class="btn-group">
-                <a href="{{ route('add.roles.permission') }}" class="btn btn-primary px-5">Add Role in Permission </a>  
-            </div>
+	
+@php
+    $hmsPageActions = '<a href="'.route('add.roles.permission').'" class="btn btn-primary">Add role in Permission </a>';
+@endphp
+@include('admin.partials.page_header', ['title' => 'All Roles Permission', 'actions' => $hmsPageActions])
 
-            
-        </div>
-    </div>
-    <!--end breadcrumb-->
-
-
-    
-    <hr/>
-    <div class="card">
+<div class="card">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="example" class="table align-middle hms-table" style="width:100%">

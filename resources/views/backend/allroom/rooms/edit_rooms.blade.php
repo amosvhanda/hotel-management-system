@@ -231,7 +231,7 @@
  
         <div class="col-md-12">
             <div class="d-md-flex d-grid align-items-center gap-3">
-                <button type="submit" class="btn btn-primary px-4">Save changes</button> 
+                <div class="hms-form-actions w-100"><button type="submit" class="btn btn-primary px-4">Save changes</button></div> 
             </div>
         </div>
     </form>

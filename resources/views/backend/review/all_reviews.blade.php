@@ -2,19 +2,10 @@
 @section('admin')
 
 <div class="page-content">
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Guest Reviews</div>
-        <div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}"><i class="bx bx-home-alt"></i></a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Reviews</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
+    
+@include('admin.partials.page_header', ['title' => 'Guest Reviews'])
 
-    <p class="text-secondary mb-3">Guests rate their stay from <em>My Bookings</em> after check-out. Published reviews show on the room page, and 4–5★ reviews also show on the homepage.</p>
+<p class="text-secondary mb-3">Guests rate their stay from <em>My Bookings</em> after check-out. Published reviews show on the room page, and 4–5★ reviews also show on the homepage.</p>
 
     <div class="btn-group mb-3 flex-wrap" role="group" aria-label="Filter reviews">
         @foreach (['pending' => 'Waiting for approval', 'approved' => 'Published', 'hidden' => 'Hidden', 'all' => 'All'] as $key => $label)

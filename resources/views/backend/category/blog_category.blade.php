@@ -2,33 +2,13 @@
 @section('admin') 
 
 <div class="page-content"> 
-	<!--breadcrumb-->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-         
-        <div class="breadcrumb-title pe-3">All Blog Category</div>
-<div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">All Blog Category</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="ms-auto">
-            <div class="btn-group"> 
+	
+@php
+    $hmsPageActions = '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Blog Category</button>';
+@endphp
+@include('admin.partials.page_header', ['title' => 'All Blog Category', 'actions' => $hmsPageActions])
 
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Blog Category</button>
-                
-            </div>
-        </div>
-    </div>
-    <!--end breadcrumb-->
-
-
-    
-    <hr/>
-    <div class="card">
+<div class="card">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="example" class="table align-middle hms-table" style="width:100%">

@@ -21,7 +21,8 @@ class DashboardController extends Controller
             ->where('status', '!=', Booking::STATUS_CANCELLED)
             ->whereDate('check_out', '>=', today())
             ->count();
-        $past = max(0, $total - $upcoming);
+        $cancelled = (clone $base)->where('status', Booking::STATUS_CANCELLED)->count();
+        $past = max(0, $total - $upcoming - $cancelled);
 
         $nextStay = (clone $base)
             ->where('status', '!=', Booking::STATUS_CANCELLED)
@@ -36,6 +37,7 @@ class DashboardController extends Controller
             'total' => $total,
             'upcoming' => $upcoming,
             'past' => $past,
+            'cancelled' => $cancelled,
         ];
 
         return view('frontend.dashboard.user_dashboard', compact(
