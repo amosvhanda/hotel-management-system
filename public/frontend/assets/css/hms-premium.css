@@ -1,34 +1,34 @@
 /* ==========================================================================
-   City Hotel — premium layer (charcoal + cool teal)
+   City Hotel — premium layer (charcoal + Sync Code crimson)
    Loaded AFTER hms.css. Tokens also live in /hms-tokens.css.
 
    Palette
-     forest   #121816   top bar, footer
-     canopy   #1c2421   buttons, links
-     leaf     #2f3d38   hover
-     teal     #3a7a8c   accents (sand token) — not brown
-     paper    #f5f6f5   page background
+     forest   #111111   top bar, footer
+     canopy   #1a1a1a   buttons, links
+     leaf     #333333   hover
+     crimson  #c41e3a   accents (sand token) — logo-aligned
+     paper    #f7f7f6   page background
    ========================================================================== */
 
 :root {
-    --hms-forest: #121816;
-    --hms-canopy: #1c2421;
-    --hms-leaf: #2f3d38;
-    --hms-sand: #3a7a8c;
+    --hms-forest: #111111;
+    --hms-canopy: #1a1a1a;
+    --hms-leaf: #333333;
+    --hms-sand: #c41e3a;
 
-    --hms-brand: #2f3d38;
-    --hms-brand-dark: #1c2421;
-    --hms-ink: #121816;
-    --hms-muted: #5a6360;
-    --hms-line: #d5d9d7;
-    --hms-soft: #eceeed;
-    --hms-paper: #f5f6f5;
+    --hms-brand: #333333;
+    --hms-brand-dark: #1a1a1a;
+    --hms-ink: #111111;
+    --hms-muted: #5c5c5c;
+    --hms-line: #d8d8d6;
+    --hms-soft: #eeeeed;
+    --hms-paper: #f7f7f6;
     --hms-radius: 8px;
-    --hms-shadow: 0 1px 2px rgba(18, 24, 22, .06), 0 12px 32px rgba(18, 24, 22, .07);
+    --hms-shadow: 0 1px 2px rgba(17, 17, 17, .06), 0 12px 32px rgba(17, 17, 17, .07);
 
-    --hms-nav: #121816;
-    --hms-nav-hover: #1c2421;
-    --hms-nav-on-dark: #e8ebe8;
+    --hms-nav: #111111;
+    --hms-nav-hover: #1a1a1a;
+    --hms-nav-on-dark: #fafafa;
 
     --hms-display: "Fraunces", Georgia, serif;
     --hms-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -132,8 +132,8 @@ h1, h2, h3, h4,
     text-underline-offset: 2px;
 }
 .hms-demo-banner__list a:hover { color: var(--hms-leaf); }
-html.theme-dark .hms-demo-banner { background: #15221a; border-bottom-color: var(--hms-line); }
-html.theme-dark .hms-demo-banner__list code { background: #0e1711; }
+html.theme-dark .hms-demo-banner { background: #171717; border-bottom-color: var(--hms-line); }
+html.theme-dark .hms-demo-banner__list code { background: #121212; }
 @media (max-width: 767.98px) {
     .hms-demo-banner__inner { padding: 12px 0; }
     .hms-demo-banner__list { width: 100%; gap: 10px; }
@@ -155,7 +155,7 @@ html.theme-dark .hms-demo-banner__list code { background: #0e1711; }
 .top-header .header-right ul li a:focus {
     color: var(--hms-sand) !important;
 }
-html.theme-dark .top-header-bg { background: #08100b !important; }
+html.theme-dark .top-header-bg { background: #0a0a0a !important; }
 html.theme-dark .top-header .header-right ul li a,
 html.theme-dark .top-header .hms-topline {
     color: var(--hms-nav-on-dark) !important;
@@ -222,7 +222,7 @@ html.theme-dark .top-header .header-right ul li i { color: var(--hms-sand) !impo
 .default-btn:active, .btn-bg-one:active { transform: translateY(0); }
 html.theme-dark .default-btn,
 html.theme-dark .btn-bg-one,
-html.theme-dark .btn-bg-three { background-color: #3d4f48 !important; }
+html.theme-dark .btn-bg-three { background-color: #444444 !important; }
 
 /* ---------- Kicker: a short rule, sentence case ---------- */
 .hms-kicker {
@@ -364,7 +364,7 @@ html.theme-dark .btn-bg-three { background-color: #3d4f48 !important; }
 .hms-band--paper { background: var(--hms-paper); }
 .hms-band--white { background: #fbfbf6; }
 html.theme-dark .hms-band--white,
-html.theme-dark .hms-moments { background: #121d16 !important; }
+html.theme-dark .hms-moments { background: #171717 !important; }
 html.theme-dark .hms-band--paper,
 html.theme-dark body { background: var(--hms-paper) !important; }
 
@@ -475,7 +475,7 @@ html.theme-dark .hms-stay { background: transparent; border: 0; }
 html.theme-dark .footer-area,
 html.theme-dark .footer-bg,
 html.theme-dark .top-header-bg,
-html.theme-dark .hms-invite { background: #08100b !important; }
+html.theme-dark .hms-invite { background: #0a0a0a !important; }
 html.theme-dark .main-nav { background: var(--hms-paper) !important; border-bottom-color: var(--hms-line); }
 html.theme-dark .hms-stay__body h3 a,
 html.theme-dark .hms-room-tile__body h3 a,
@@ -484,11 +484,11 @@ html.theme-dark .hms-room-tile,
 html.theme-dark .hms-service-card,
 html.theme-dark .hms-card,
 html.theme-dark .hms-faq .accordion-item,
-html.theme-dark .hms-theme { background: #15221a; border-color: var(--hms-line); }
-html.theme-dark .hms-book { background: #121d16; border-color: var(--hms-line); }
-html.theme-dark .hms-book__field:focus-within { background: #1b2820; }
-html.theme-dark .hms-book__note { background: #15221a; }
-html.theme-dark .hms-book__go { background: #3d4f48; }
+html.theme-dark .hms-theme { background: #171717; border-color: var(--hms-line); }
+html.theme-dark .hms-book { background: #171717; border-color: var(--hms-line); }
+html.theme-dark .hms-book__field:focus-within { background: #222222; }
+html.theme-dark .hms-book__note { background: #171717; }
+html.theme-dark .hms-book__go { background: #444444; }
 
 /* ---------- Inner pages ---------- */
 .inner-banner::before { background: linear-gradient(180deg, rgba(14, 26, 19, .6), rgba(14, 26, 19, .82)) !important; }
@@ -618,7 +618,7 @@ html.theme-dark .hms-room-tile { background: transparent; border: 0; }
 .side-bar-form h3 { font-size: 26px; font-weight: 400; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--hms-line); }
 .side-bar-form .form-group { margin-bottom: 14px; }
 .side-bar-form .default-btn { width: 100%; text-align: center; padding: 15px 20px; }
-html.theme-dark .side-bar-form { background: #121d16; border-color: var(--hms-line); }
+html.theme-dark .side-bar-form { background: #171717; border-color: var(--hms-line); }
 
 .hms-room-note { background: var(--hms-forest); color: #e3e8dd; border-radius: var(--hms-radius); padding: 36px 40px; }
 .hms-room-note h2 { color: #fbfaf4; font-weight: 300; font-size: 32px; }
@@ -657,16 +657,16 @@ html.theme-dark .room-card-two .room-card-content h3 a { color: var(--hms-ink); 
 .checkout-area { background: var(--hms-paper); padding-top: 48px !important; }
 .hms-card { background: #fbfbf6; padding: 32px; }
 .hms-card > h3 { font-size: 26px; font-weight: 400; }
-html.theme-dark .hms-card { background: #121d16; }
+html.theme-dark .hms-card { background: #171717; }
 .checkout-area label { font-size: 14px; font-weight: 600; color: var(--hms-ink); }
 .checkout-area .form-control { min-height: 50px; border-radius: 6px; background: var(--hms-paper); }
 .checkout-area .form-control:focus { background: #fff; }
-html.theme-dark .checkout-area .form-control { background: #0e1711; }
+html.theme-dark .checkout-area .form-control { background: #121212; }
 .hms-pay-option { border-width: 1px; border-radius: var(--hms-radius); padding: 18px 20px; background: var(--hms-paper); transition: border-color .2s var(--hms-ease), background-color .2s var(--hms-ease), box-shadow .2s var(--hms-ease); }
 .hms-pay-option:hover { border-color: var(--hms-leaf); }
 .hms-pay-option.is-active { border-color: var(--hms-canopy); background: #fff; box-shadow: inset 0 0 0 1px var(--hms-canopy); }
-html.theme-dark .hms-pay-option { background: #0e1711; }
-html.theme-dark .hms-pay-option.is-active { background: #172419; box-shadow: inset 0 0 0 1px var(--hms-brand); border-color: var(--hms-brand); }
+html.theme-dark .hms-pay-option { background: #121212; }
+html.theme-dark .hms-pay-option.is-active { background: #1f1f1f; box-shadow: inset 0 0 0 1px var(--hms-brand); border-color: var(--hms-brand); }
 .hms-pay-option:focus-within { outline: 2px solid var(--hms-leaf); outline-offset: 2px; }
 .hms-summary-room img { border-radius: 6px; }
 .hms-summary-room h4 { font-size: 22px; font-weight: 400; }
@@ -762,7 +762,7 @@ html.theme-dark .hms-badge.bad { background: #3a1f1a; color: #e8aa9d; }
 .service-details-area label { font-size: 14px; font-weight: 600; color: var(--hms-ink); }
 .service-details-area .form-control { min-height: 50px; border-radius: 6px; background: var(--hms-paper); }
 .service-details-area .form-control:focus { background: #fff; }
-html.theme-dark .service-details-area .form-control { background: #0e1711; }
+html.theme-dark .service-details-area .form-control { background: #121212; }
 .service-details-area .service-article, .service-details-area .checkout-area { background: transparent; }
 .service-details-area .checkout-area { padding-top: 0 !important; }
 .service-details-area .checkout-area .container { padding-left: 0; padding-right: 0; }
@@ -808,7 +808,7 @@ html.theme-dark .service-details-area .form-control { background: #0e1711; }
 .hms-feature h3 { font-size: 28px; font-weight: 400; margin: 18px 0 10px; }
 .hms-feature p { max-width: 38ch; color: var(--hms-muted); }
 .hms-cta { background: var(--hms-forest); border-radius: var(--hms-radius); }
-html.theme-dark .hms-stat { background: #121d16; }
+html.theme-dark .hms-stat { background: #171717; }
 html.theme-dark .hms-feature { border-top-color: var(--hms-line); }
 
 /* Gallery */
@@ -916,8 +916,8 @@ html.theme-dark .side-bar-categories ul li a, html.theme-dark .widget-popular-po
 }
 .hms-contact__submit:hover { background: var(--hms-leaf); }
 .hms-visit__frame, .hms-visit iframe, .hms-visit__photo { border-radius: var(--hms-radius); }
-html.theme-dark .hms-reach a, html.theme-dark .hms-reach__quiet, html.theme-dark .hms-contact__form { background: #121d16; border-color: var(--hms-line); }
-html.theme-dark .hms-contact__form .form-control { background: #0e1711; }
+html.theme-dark .hms-reach a, html.theme-dark .hms-reach__quiet, html.theme-dark .hms-contact__form { background: #171717; border-color: var(--hms-line); }
+html.theme-dark .hms-contact__form .form-control { background: #121212; }
 html.theme-dark .hms-reason span { color: var(--hms-ink); }
 
 @media (max-width: 991px) {
@@ -1100,7 +1100,7 @@ html.theme-dark .hms-reason span { color: var(--hms-ink); }
 html.theme-dark .main-nav, html.theme-dark .sticky-nav .main-nav,
 html.theme-dark .mobile-nav, html.theme-dark .mean-container .mean-bar,
 html.theme-dark .mean-container .mean-nav { background: var(--hms-paper) !important; }
-html.theme-dark .main-nav nav .navbar-nav .nav-item .dropdown-menu { background: #121d16 !important; }
+html.theme-dark .main-nav nav .navbar-nav .nav-item .dropdown-menu { background: #171717 !important; }
 html.theme-dark .navbar-brand strong,
 html.theme-dark .mobile-nav .logo strong { color: var(--hms-nav) !important; }
 html.theme-dark .main-nav nav .navbar-nav .nav-item a,
@@ -1244,9 +1244,9 @@ html.theme-dark .hms-theme { color: var(--hms-nav) !important; border-color: var
 .hms-book .hms-nights { position: absolute; margin-top: 0; }
 .hms-book__field { position: relative; }
 .hms-book__field .hms-nights { position: absolute; right: 22px; bottom: 14px; margin: 0; }
-html.theme-dark .hms-filters { background: #121d16; }
+html.theme-dark .hms-filters { background: #171717; }
 html.theme-dark .hms-filters select { color: var(--hms-ink); }
-html.theme-dark .hms-filters select option { color: #15201a; }
+html.theme-dark .hms-filters select option { color: #171717; }
 @media (max-width: 991px) {
     .hms-filters { grid-template-columns: 1fr 1fr; }
     .hms-filters__field { border-bottom: 1px solid var(--hms-line); }
@@ -1317,7 +1317,7 @@ html.theme-dark .hms-filters__error { color: #e8aa9d; }
 .hms-filters .nice-select .option.focus,
 .hms-filters .nice-select .option.selected.focus { background: var(--hms-soft); color: var(--hms-canopy); }
 .hms-filters .nice-select .option.selected { font-weight: 700; }
-html.theme-dark .hms-filters .nice-select .list { background: #121d16; }
+html.theme-dark .hms-filters .nice-select .list { background: #171717; }
 html.theme-dark .hms-filters .nice-select .option { color: var(--hms-ink); }
 
 /* Native selects: the browser draws the open list on top of everything, so nothing can hide it */
@@ -1331,7 +1331,7 @@ html.theme-dark .hms-filters .nice-select .option { color: var(--hms-ink); }
     background-repeat: no-repeat; background-position: right 2px center;
 }
 .hms-book select { height: 40px; font-size: 22px; }
-.hms-filters select option, .hms-book select option { font-family: var(--hms-text); font-size: 16px; color: #15201a; background: #fff; }
+.hms-filters select option, .hms-book select option { font-family: var(--hms-text); font-size: 16px; color: #171717; background: #fff; }
 .hms-filters .nice-select, .hms-book .nice-select { display: none !important; }
 
 /* Facility chips */
@@ -1350,7 +1350,7 @@ html.theme-dark .hms-filters .nice-select .option { color: var(--hms-ink); }
 .hms-chip:hover span { border-color: var(--hms-leaf); }
 .hms-chip input:checked + span { background: var(--hms-canopy); border-color: var(--hms-canopy); color: #f4f3ec; }
 .hms-chip input:focus-visible + span { outline: 2px solid var(--hms-leaf); outline-offset: 2px; }
-html.theme-dark .hms-chip input:checked + span { background: #3d4f48; border-color: #3d4f48; }
+html.theme-dark .hms-chip input:checked + span { background: #444444; border-color: #444444; }
 
 /* ==========================================================================
    UI polish — button system + form rhythm + checkout steps

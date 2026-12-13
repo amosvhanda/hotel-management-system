@@ -1,6 +1,6 @@
 # Sync Code Hotel — UI polish checklist
 
-Visual system for the live demo at hotel.synccode.co.zw. Colours and type live in `public/hms-tokens.css` (Mopane Heights). Do not introduce a second palette.
+Visual system for the live demo at hotel.synccode.co.zw. Colours and type live in `public/hms-tokens.css` (charcoal + Sync Code crimson). Do not introduce a second palette.
 
 ## Rules
 

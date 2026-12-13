@@ -22,7 +22,7 @@
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/boxicons.min.css') }}">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/responsive.css') }}">
-        <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=5">
+        <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=6">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms.css') }}?v=13">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-premium.css') }}?v=20">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=3">

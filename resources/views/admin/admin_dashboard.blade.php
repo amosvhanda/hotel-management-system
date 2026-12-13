@@ -32,7 +32,7 @@
 	<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/toastr.css') }}">
 	<link href="{{asset('backend/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />
 
-	<link href="{{ asset('hms-tokens.css') }}?v=5" rel="stylesheet" />
+	<link href="{{ asset('hms-tokens.css') }}?v=6" rel="stylesheet" />
 	<link href="{{ asset('backend/assets/css/hms-admin.css') }}?v=3" rel="stylesheet" />
 	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=16" rel="stylesheet" />
 	@include('partials.theme-vars')

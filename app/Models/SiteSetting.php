@@ -127,14 +127,14 @@ class SiteSetting extends Model
 
     /** Colours the hotel can change from Admin > Setting > Brand colours. Must match public/hms-tokens.css. */
     public const THEME_DEFAULTS = [
-        'forest' => '#121816',
-        'canopy' => '#1c2421',
-        'leaf'   => '#2f3d38',
-        'sand'   => '#3a7a8c',
-        'paper'  => '#f5f6f5',
-        'card'   => '#fbfbfb',
-        'ink'    => '#121816',
-        'muted'  => '#5a6360',
+        'forest' => '#111111',
+        'canopy' => '#1a1a1a',
+        'leaf'   => '#333333',
+        'sand'   => '#c41e3a',
+        'paper'  => '#f7f7f6',
+        'card'   => '#ffffff',
+        'ink'    => '#111111',
+        'muted'  => '#5c5c5c',
     ];
 
     /** Saved colours merged over the defaults. Invalid values are ignored. */
