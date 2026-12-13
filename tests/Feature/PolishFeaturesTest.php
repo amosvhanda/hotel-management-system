@@ -92,9 +92,9 @@ class PolishFeaturesTest extends TestCase
 
         $colours = $s->themeColors();
 
-        $this->assertSame(SiteSetting::THEME_DEFAULTS['canopy'], $colours['canopy']);
-        $this->assertSame('#3f6b4a', $colours['leaf']);
-        $this->assertSame(SiteSetting::THEME_DEFAULTS['sand'], $colours['sand']);
+        $this->assertSame(SiteSetting::THEME_DEFAULTS['canopy'], $colours['canopy']); // invalid #abc ignored
+        $this->assertSame('#3f6b4a', $colours['leaf']); // valid custom hex kept
+        $this->assertSame(SiteSetting::THEME_DEFAULTS['sand'], $colours['sand']); // junk ignored
     }
 
     // ---------- Notifications ----------

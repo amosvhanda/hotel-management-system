@@ -1,40 +1,38 @@
 /* ==========================================================================
-   Mopane Heights — premium layer ("safari lodge")
-   Loaded AFTER hms.css. Re-points the colour tokens so every existing
-   component picks up the new palette, then refines the pieces guests see
-   first: top bar, navigation, hero, booking bar, rooms, footer.
+   City Hotel — premium layer (charcoal + copper)
+   Loaded AFTER hms.css. Tokens also live in /hms-tokens.css; this file
+   keeps guest-facing refinements in sync.
 
    Palette
-     forest   #14241b   night canopy (top bar, footer, dark bands)
-     canopy   #1f3a2b   buttons, hover, links
-     leaf     #3f6b4a   icons and small accents on light surfaces
-     lichen   #f4f3ec   page background
-     stone    #e8e5d8   quiet panels
-     sand     #c9b88a   accents on dark surfaces only
+     forest   #121816   top bar, footer, dark bands
+     canopy   #1c2421   buttons, links
+     leaf     #2f3d38   hover
+     copper   #b87333   accents (sand token)
+     paper    #f7f5f1   page background
    Type
-     Fraunces (display, soft optical serif) + Hanken Grotesk (text)
+     Fraunces (display) + Hanken Grotesk (text)
    ========================================================================== */
 
 :root {
-    --hms-forest: #14241b;
-    --hms-canopy: #1f3a2b;
-    --hms-leaf: #3f6b4a;
-    --hms-sand: #c9b88a;
+    --hms-forest: #121816;
+    --hms-canopy: #1c2421;
+    --hms-leaf: #2f3d38;
+    --hms-sand: #b87333;
 
-    --hms-brand: #2f5d3f;
-    --hms-brand-dark: #1f3a2b;
-    --hms-ink: #15201a;
-    --hms-muted: #5d695f;
-    --hms-line: #dcdacb;
-    --hms-soft: #ecebdf;
-    --hms-paper: #f4f3ec;
+    --hms-brand: #2f3d38;
+    --hms-brand-dark: #1c2421;
+    --hms-ink: #121816;
+    --hms-muted: #5c6561;
+    --hms-line: #ddd8cf;
+    --hms-soft: #efece6;
+    --hms-paper: #f7f5f1;
     --hms-radius: 8px;
-    --hms-shadow: 0 1px 2px rgba(20, 36, 27, .05), 0 12px 32px rgba(20, 36, 27, .06);
+    --hms-shadow: 0 1px 2px rgba(18, 24, 22, .06), 0 12px 32px rgba(18, 24, 22, .07);
 
-    /* Nav text: adapt per theme so hover/active never use a dark green on dark paper */
-    --hms-nav: #15201a;
-    --hms-nav-hover: #1f3a2b;
-    --hms-nav-on-dark: #e8ebe3;
+    /* Nav text: adapt per theme so hover/active never use dark ink on dark paper */
+    --hms-nav: #121816;
+    --hms-nav-hover: #1c2421;
+    --hms-nav-on-dark: #e8ebe8;
 
     --hms-display: "Fraunces", Georgia, serif;
     --hms-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -42,16 +40,17 @@
 }
 
 html.theme-dark {
-    --hms-ink: #eef0e6;
-    --hms-muted: #aebaa9;
-    --hms-line: #2a382e;
-    --hms-soft: #1b2820;
-    --hms-paper: #0e1711;
-    --hms-brand: #8fb89a;
-    --hms-brand-dark: #b7d4bf;
+    --hms-ink: #eef0ed;
+    --hms-muted: #a8b0ab;
+    --hms-line: #2a342f;
+    --hms-soft: #1c2420;
+    --hms-paper: #0c100e;
+    --hms-brand: #d4a574;
+    --hms-brand-dark: #d4a574;
     --hms-nav: #f5f7f0;
-    --hms-nav-hover: #e2d3a8;
+    --hms-nav-hover: #d4a574;
     --hms-nav-on-dark: #f5f7f0;
+    --hms-sand: #d4a574;
 }
 
 /* ---------- Type ---------- */
@@ -59,7 +58,7 @@ body {
     font-family: var(--hms-text);
     font-size: 16.5px;
     line-height: 1.65;
-    color: #34403a;
+    color: var(--hms-ink);
     background: var(--hms-paper);
 }
 html.theme-dark body { color: var(--hms-ink); }
@@ -227,7 +226,7 @@ html.theme-dark .top-header .header-right ul li i { color: var(--hms-sand) !impo
 .default-btn:active, .btn-bg-one:active { transform: translateY(0); }
 html.theme-dark .default-btn,
 html.theme-dark .btn-bg-one,
-html.theme-dark .btn-bg-three { background-color: #2f5d3f !important; }
+html.theme-dark .btn-bg-three { background-color: #3d4f48 !important; }
 
 /* ---------- Kicker: a short rule, sentence case ---------- */
 .hms-kicker {
@@ -493,7 +492,7 @@ html.theme-dark .hms-theme { background: #15221a; border-color: var(--hms-line);
 html.theme-dark .hms-book { background: #121d16; border-color: var(--hms-line); }
 html.theme-dark .hms-book__field:focus-within { background: #1b2820; }
 html.theme-dark .hms-book__note { background: #15221a; }
-html.theme-dark .hms-book__go { background: #2f5d3f; }
+html.theme-dark .hms-book__go { background: #3d4f48; }
 
 /* ---------- Inner pages ---------- */
 .inner-banner::before { background: linear-gradient(180deg, rgba(14, 26, 19, .6), rgba(14, 26, 19, .82)) !important; }
@@ -1355,7 +1354,7 @@ html.theme-dark .hms-filters .nice-select .option { color: var(--hms-ink); }
 .hms-chip:hover span { border-color: var(--hms-leaf); }
 .hms-chip input:checked + span { background: var(--hms-canopy); border-color: var(--hms-canopy); color: #f4f3ec; }
 .hms-chip input:focus-visible + span { outline: 2px solid var(--hms-leaf); outline-offset: 2px; }
-html.theme-dark .hms-chip input:checked + span { background: #2f5d3f; border-color: #2f5d3f; }
+html.theme-dark .hms-chip input:checked + span { background: #3d4f48; border-color: #3d4f48; }
 
 /* ==========================================================================
    UI polish — button system + form rhythm + checkout steps

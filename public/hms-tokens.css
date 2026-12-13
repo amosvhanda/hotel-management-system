@@ -1,47 +1,47 @@
 /* ==========================================================================
-   Mopane Heights — THE colour controller.
-   One file drives the public site, the sign-in pages and the admin panel.
-   Change a value here and every surface follows. Dark mode (admin) only
-   swaps these same variables; no component carries its own colour.
+   City Hotel — THE colour controller.
+   Charcoal + copper for a Harare city stay (not safari-lodge green).
+   One file drives the public site, sign-in pages and the admin panel.
+   Dark mode (admin) only swaps these same variables.
    ========================================================================== */
 :root {
     /* brand */
-    --hms-forest: #14241b;      --hms-forest-rgb: 20, 36, 27;
-    --hms-forest-2: #1b3125;
-    --hms-canopy: #1f3a2b;      --hms-canopy-rgb: 31, 58, 43;
-    --hms-leaf: #3f6b4a;        --hms-leaf-rgb: 63, 107, 74;
-    --hms-sand: #c9b88a;        --hms-sand-rgb: 201, 184, 138;
+    --hms-forest: #121816;      --hms-forest-rgb: 18, 24, 22;
+    --hms-forest-2: #1a221f;
+    --hms-canopy: #1c2421;      --hms-canopy-rgb: 28, 36, 33;
+    --hms-leaf: #2f3d38;        --hms-leaf-rgb: 47, 61, 56;
+    --hms-sand: #b87333;        --hms-sand-rgb: 184, 115, 51;
 
     /* actions: buttons, links, focus, active states */
     --hms-primary: var(--hms-canopy);       --hms-primary-rgb: var(--hms-canopy-rgb);
     --hms-primary-hover: var(--hms-leaf);
-    --hms-primary-text: #f4f3ec;
+    --hms-primary-text: #f7f5f1;
     --hms-link: var(--hms-canopy);
-    --hms-focus: rgba(var(--hms-leaf-rgb), .18);
+    --hms-focus: rgba(var(--hms-sand-rgb), .22);
 
     /* surfaces */
-    --hms-paper: #f4f3ec;       --hms-paper-rgb: 244, 243, 236;
-    --hms-card: #fbfbf6;
+    --hms-paper: #f7f5f1;       --hms-paper-rgb: 247, 245, 241;
+    --hms-card: #fcfbf8;
     --hms-field: #ffffff;
-    --hms-soft: #ecebdf;
-    --hms-soft-2: #e1e0d2;
-    --hms-line: #dcdacb;
-    --hms-line-strong: #c3c2ae;
+    --hms-soft: #efece6;
+    --hms-soft-2: #e4e0d8;
+    --hms-line: #ddd8cf;
+    --hms-line-strong: #c5bfb4;
 
     /* text */
-    --hms-ink: #15201a;
-    --hms-muted: #5d695f;
-    --hms-muted-2: #98a299;
-    --hms-on-dark: #f4f3ec;     --hms-on-dark-rgb: 244, 243, 236;
-    --hms-on-dark-2: #cfd8ca;
-    --hms-on-dark-3: #8fa690;
+    --hms-ink: #121816;
+    --hms-muted: #5c6561;
+    --hms-muted-2: #8f9793;
+    --hms-on-dark: #f7f5f1;     --hms-on-dark-rgb: 247, 245, 241;
+    --hms-on-dark-2: #cfd5d1;
+    --hms-on-dark-3: #8f9894;
 
     /* status: text / soft background / border / solid fill */
     --hms-ok:   #24492f;  --hms-ok-bg:   #e1eddc;  --hms-ok-line:   #cfe0c9;  --hms-ok-fill:   #3f6b4a;
     --hms-warn: #6b5316;  --hms-warn-bg: #f1ead2;  --hms-warn-line: #e5dbb5;  --hms-warn-fill: #c9a24a;
     --hms-bad:  #84301f;  --hms-bad-bg:  #f3ddd8;  --hms-bad-line:  #e8c7bf;  --hms-bad-fill:  #84301f;
     --hms-bad-dark: #6c2618;
-    --hms-info: #2f5d3f;  --hms-info-bg: #e1e8e0;  --hms-info-line: #cfdcc9;  --hms-info-fill: #2f5d3f;
+    --hms-info: #2f4a44;  --hms-info-bg: #e2e8e6;  --hms-info-line: #c9d4d0;  --hms-info-fill: #2f4a44;
 
     /* type */
     --hms-display: "Fraunces", Georgia, serif;
@@ -50,22 +50,23 @@
 
 /* Admin dark mode: same names, darker values. */
 html.dark-theme {
-    --hms-primary: var(--hms-leaf);
-    --hms-primary-rgb: var(--hms-leaf-rgb);
-    --hms-primary-hover: #4f8160;
-    --hms-link: #8fb89a;
-    --hms-paper: #0e1711;       --hms-paper-rgb: 14, 23, 17;
-    --hms-card: #15221a;
-    --hms-field: #101a14;
-    --hms-soft: #1f3225;
-    --hms-soft-2: #27402f;
-    --hms-line: #2a382e;
-    --hms-line-strong: #3a4b3f;
-    --hms-ink: #eef0e6;
-    --hms-muted: #aebaa9;
-    --hms-muted-2: #7f8d80;
-    --hms-ok: #a8d4b2;   --hms-ok-bg: #1f3a2b;   --hms-ok-line: #2f5d3f;
+    --hms-primary: #3d4f48;
+    --hms-primary-rgb: 61, 79, 72;
+    --hms-primary-hover: #51665d;
+    --hms-link: #d4a574;
+    --hms-paper: #0c100e;       --hms-paper-rgb: 12, 16, 14;
+    --hms-card: #151b18;
+    --hms-field: #101512;
+    --hms-soft: #1c2420;
+    --hms-soft-2: #26302b;
+    --hms-line: #2a342f;
+    --hms-line-strong: #3a4640;
+    --hms-ink: #eef0ed;
+    --hms-muted: #a8b0ab;
+    --hms-muted-2: #7a847f;
+    --hms-ok: #a8d4b2;   --hms-ok-bg: #1a2e22;   --hms-ok-line: #2f5d3f;
     --hms-warn: #e4cf8a; --hms-warn-bg: #3a321a; --hms-warn-line: #5a4a22;
     --hms-bad: #f0a99a;  --hms-bad-bg: #3a1f1a;  --hms-bad-line: #5a2f27;
-    --hms-info: #a8cdb2; --hms-info-bg: #1f3225; --hms-info-line: #2f4a38;
+    --hms-info: #b8c9c3; --hms-info-bg: #1c2420; --hms-info-line: #2f4a44;
+    --hms-sand: #d4a574; --hms-sand-rgb: 212, 165, 116;
 }

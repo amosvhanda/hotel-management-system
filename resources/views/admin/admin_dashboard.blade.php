@@ -32,9 +32,9 @@
 	<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/toastr.css') }}">
 	<link href="{{asset('backend/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />
 
-	<link href="{{ asset('hms-tokens.css') }}?v=3" rel="stylesheet" />
+	<link href="{{ asset('hms-tokens.css') }}?v=4" rel="stylesheet" />
 	<link href="{{ asset('backend/assets/css/hms-admin.css') }}?v=3" rel="stylesheet" />
-	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=14" rel="stylesheet" />
+	<link href="{{ asset('backend/assets/css/hms-admin-premium.css') }}?v=15" rel="stylesheet" />
 	@include('partials.theme-vars')
 	<title>@yield('title', 'Admin') | {{ App\Models\SiteSetting::current()->name }}</title>
 </head>
