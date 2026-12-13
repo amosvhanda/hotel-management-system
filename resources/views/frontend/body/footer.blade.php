@@ -86,10 +86,10 @@
                         <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5 mt-2">Check Availability</a>
                         <p class="mt-3 mb-1" style="opacity:.85;font-size:13px">
                             <strong>Demo logins</strong> — guest
-                            <code style="color:#c9b88a">guest@{{ config('app.domain') }}</code>
+                            <code style="color:#c9b88a">{{ config('demo.guest_email') }}</code>
                             / staff
-                            <code style="color:#c9b88a">admin@{{ config('app.domain') }}</code>
-                            · password <code style="color:#c9b88a">password</code>
+                            <code style="color:#c9b88a">{{ config('demo.admin_email') }}</code>
+                            · password <code style="color:#c9b88a">{{ config('demo.password') }}</code>
                         </p>
                     </div>
                 </div>

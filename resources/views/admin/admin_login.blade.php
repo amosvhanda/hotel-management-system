@@ -1,7 +1,8 @@
 @php
     $site = App\Models\SiteSetting::current();
     $cover = App\Models\Room::whereNotNull('image')->latest()->value('image');
-    $demoAdmin = 'admin@' . config('app.domain');
+    $demoAdmin = config('demo.admin_email');
+    $demoPassword = config('demo.password');
 @endphp
 <!doctype html>
 <html lang="en">
@@ -45,24 +46,24 @@
                 <div class="alert alert-success border mb-3" role="note">
                     <strong class="d-block mb-1">Working demo login</strong>
                     <span class="d-block">Email: <code>{{ $demoAdmin }}</code></span>
-                    <span class="d-block">Password: <code>password</code></span>
-                    <span class="d-block small text-muted mt-1">Fields below are filled for you — click Sign in.</span>
+                    <span class="d-block">Password: <code>{{ $demoPassword }}</code></span>
+                    <span class="d-block small text-muted mt-1">Use the button below — do not rely on a saved browser password.</span>
                 </div>
 
-                <form method="POST" action="{{ route('login') }}" class="row g-3">
+                <form method="POST" action="{{ route('login') }}" class="row g-3" id="demo-login-form" autocomplete="off">
                     @csrf
                     <div class="col-12">
                         <label for="login" class="form-label">Email, username or phone</label>
-                        <input type="text" name="login" id="login" value="{{ old('login', $demoAdmin) }}" autofocus autocomplete="username"
+                        <input type="text" name="login" id="login" value="{{ old('login', $demoAdmin) }}" autofocus autocomplete="off"
                                class="form-control @error('login') is-invalid @enderror" placeholder="{{ $demoAdmin }}">
                         @error('login')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="col-12">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-group" id="show_hide_password">
-                            <input type="password" name="password" id="password" value="{{ old('password', 'password') }}" autocomplete="current-password"
-                                   class="form-control border-end-0 @error('password') is-invalid @enderror" placeholder="password">
-                            <a href="javascript:;" class="input-group-text bg-transparent" aria-label="Show password"><i class="bx bx-hide"></i></a>
+                            <input type="text" name="password" id="password" value="{{ old('password', $demoPassword) }}" autocomplete="off"
+                                   class="form-control border-end-0 @error('password') is-invalid @enderror" placeholder="{{ $demoPassword }}">
+                            <a href="javascript:;" class="input-group-text bg-transparent" aria-label="Hide password"><i class="bx bx-show"></i></a>
                         </div>
                         @error('password')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
                     </div>
@@ -75,8 +76,10 @@
                     <div class="col-6 text-end">
                         <a href="{{ route('password.request') }}">Forgot password?</a>
                     </div>
-                    <div class="col-12 d-grid">
-                        <button type="submit" class="btn btn-primary btn-lg"><i class="bx bx-lock-open-alt"></i> Sign in</button>
+                    <div class="col-12 d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="demo-sign-in">
+                            <i class="bx bx-lock-open-alt"></i> Sign in with demo account
+                        </button>
                     </div>
                 </form>
 
@@ -89,14 +92,23 @@
 
     <script src="{{ asset('backend/assets/js/jquery.min.js') }}"></script>
     <script>
-        $('#show_hide_password a').on('click', function (e) {
-            e.preventDefault();
-            var input = $('#show_hide_password input');
-            var icon = $('#show_hide_password i');
-            var show = input.attr('type') === 'password';
-            input.attr('type', show ? 'text' : 'password');
-            icon.toggleClass('bx-hide', !show).toggleClass('bx-show', show);
-        });
+        (function () {
+            var email = @json($demoAdmin);
+            var password = @json($demoPassword);
+            var form = document.getElementById('demo-login-form');
+            form.addEventListener('submit', function () {
+                document.getElementById('login').value = email;
+                document.getElementById('password').value = password;
+            });
+            $('#show_hide_password a').on('click', function (e) {
+                e.preventDefault();
+                var input = $('#show_hide_password input');
+                var icon = $('#show_hide_password i');
+                var hide = input.attr('type') === 'text';
+                input.attr('type', hide ? 'password' : 'text');
+                icon.toggleClass('bx-show', hide).toggleClass('bx-hide', !hide);
+            });
+        })();
     </script>
 </body>
 </html>

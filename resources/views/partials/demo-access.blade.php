@@ -1,6 +1,7 @@
 @php
-    $demoGuest = 'guest@' . config('app.domain');
-    $demoAdmin = 'admin@' . config('app.domain');
+    $demoGuest = config('demo.guest_email');
+    $demoAdmin = config('demo.admin_email');
+    $demoPassword = config('demo.password');
 @endphp
 
 <aside class="hms-demo-banner" role="note" aria-label="Demo login details">
@@ -10,13 +11,13 @@
             <li>
                 <span>Guest</span>
                 <code>{{ $demoGuest }}</code>
-                <code>password</code>
+                <code>{{ $demoPassword }}</code>
                 <a href="{{ route('login') }}">Sign in</a>
             </li>
             <li>
                 <span>Staff</span>
                 <code>{{ $demoAdmin }}</code>
-                <code>password</code>
+                <code>{{ $demoPassword }}</code>
                 <a href="{{ route('admin.login') }}">Admin</a>
             </li>
         </ul>
