@@ -23,8 +23,8 @@
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/responsive.css') }}">
         <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=2">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms.css') }}?v=12">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-premium.css') }}?v=16">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms.css') }}?v=13">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-premium.css') }}?v=17">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=3">
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 

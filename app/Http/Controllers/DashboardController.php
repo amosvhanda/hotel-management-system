@@ -14,17 +14,32 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        $bookings = Booking::with('room.type', 'review')->where('user_id', Auth::id());
+        $base = Booking::with(['room.type', 'review'])->where('user_id', Auth::id());
 
-        $totalBookings = (clone $bookings)->count();
-        $pendingBookings = (clone $bookings)->where('status', Booking::STATUS_PENDING)->count();
-        $completedBookings = (clone $bookings)->where('status', Booking::STATUS_COMPLETE)->count();
+        $total = (clone $base)->count();
+        $upcoming = (clone $base)
+            ->where('status', '!=', Booking::STATUS_CANCELLED)
+            ->whereDate('check_out', '>=', today())
+            ->count();
+        $past = max(0, $total - $upcoming);
 
-        $nextStay = (clone $bookings)->whereDate('check_out', '>=', today())->orderBy('check_in')->first();
-        $recentBookings = (clone $bookings)->latest('id')->limit(5)->get();
+        $nextStay = (clone $base)
+            ->where('status', '!=', Booking::STATUS_CANCELLED)
+            ->whereDate('check_out', '>=', today())
+            ->whereHas('room')
+            ->orderBy('check_in')
+            ->first();
+
+        $recentBookings = (clone $base)->latest('id')->limit(5)->get();
+
+        $summary = [
+            'total' => $total,
+            'upcoming' => $upcoming,
+            'past' => $past,
+        ];
 
         return view('frontend.dashboard.user_dashboard', compact(
-            'totalBookings', 'pendingBookings', 'completedBookings', 'nextStay', 'recentBookings'
+            'summary', 'nextStay', 'recentBookings'
         ));
     }
 }

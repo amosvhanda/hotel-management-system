@@ -1,86 +1,46 @@
 @extends('frontend.main_master')
+@section('title', 'Change password')
 @section('main')
 
+@php($site = App\Models\SiteSetting::current())
+@include('frontend.body.page_head', [
+    'kicker' => $site->name,
+    'title' => 'Change password',
+    'class' => 'hms-page-head--booking',
+])
 
-@include('frontend.body.page_head', ['title' => 'Change password', 'class' => 'hms-page-head--booking'])
-
-<!-- Service Details Area -->
-<div class="service-details-area pt-100 pb-70">
+<div class="pt-100 pb-70">
     <div class="container">
         <div class="row">
-             <div class="col-lg-3">
-
+            <div class="col-lg-3">
                 @include('frontend.dashboard.user_menu')
-
             </div>
-
-
             <div class="col-lg-9">
-                <div class="service-article">
-                    
-
-    <section class="checkout-area pb-70">
-    <div class="container">
-        <form action="{{ route('password.change.store') }}" method="post" enctype="multipart/form-data">
-            @csrf
-
-            <div class="row">
-                <div class="col-lg-12 col-md-12">
-                    <div class="billing-details">
-                        <h3 class="title">User Change Password  </h3>
-
-                        <div class="row">
-                           
-        <div class="col-lg-12 col-md-12">
-            <div class="form-group">
-                <label> Old Password <span class="required">*</span></label>
-                <input type="password" name="old_password"  class="form-control @error('old_password') is-invalid @enderror" id="old_password" >
-                @error('old_password')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-            </div>
-        </div>
-
-        <div class="col-lg-12 col-md-12">
-            <div class="form-group">
-                <label> New Password <span class="required">*</span></label>
-                <input type="password" name="new_password"  class="form-control @error('new_password') is-invalid @enderror" id="new_password" >
-                @error('new_password')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-            </div>
-        </div>
-
-
-        <div class="col-lg-12 col-md-12">
-            <div class="form-group">
-                <label> Confirm New Password <span class="required">*</span></label>
-                <input type="password" name="new_password_confirmation"  class="form-control" id="new_password_confirmation" >
-                
-            </div>
-        </div>
- 
-
-<button type="submit" class="btn btn-danger">Save Changes </button>
-</div>
-</div>
-</div>
-</div>
-</form>      
-        
-    </div>
-</section>
-                    
+                <div class="hms-card">
+                    <h3>Update your password</h3>
+                    <form action="{{ route('password.change.store') }}" method="post" class="row g-3" autocomplete="off">
+                        @csrf
+                        <div class="col-12">
+                            <label class="form-label" for="old_password">Current password</label>
+                            <input type="password" name="old_password" id="old_password" class="form-control @error('old_password') is-invalid @enderror" required>
+                            @error('old_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new_password">New password</label>
+                            <input type="password" name="new_password" id="new_password" class="form-control @error('new_password') is-invalid @enderror" required minlength="8">
+                            @error('new_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new_password_confirmation">Confirm new password</label>
+                            <input type="password" name="new_password_confirmation" id="new_password_confirmation" class="form-control" required minlength="8">
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="default-btn btn-bg-one border-radius-5">Save password</button>
+                        </div>
+                    </form>
                 </div>
             </div>
-
-           
         </div>
     </div>
 </div>
-<!-- Service Details Area End -->
-
- 
-
-
 @endsection

@@ -2,7 +2,13 @@
 @section('title', 'My Bookings')
 @section('main')
 
-@include('frontend.body.page_head', ['title' => 'My bookings', 'class' => 'hms-page-head--booking'])
+@php($site = App\Models\SiteSetting::current())
+@include('frontend.body.page_head', [
+    'kicker' => $site->name,
+    'title' => 'My bookings',
+    'lead' => 'Invoices, payment status and cancellations for your stays.',
+    'class' => 'hms-page-head--booking',
+])
 
 <div class="pt-100 pb-70">
     <div class="container">

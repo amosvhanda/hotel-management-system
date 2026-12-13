@@ -2,7 +2,23 @@
 @section('title', 'My Account')
 @section('main')
 
-@include('frontend.body.page_head', ['title' => 'Welcome back, '.\Illuminate\Support\Str::before(Auth::user()->name, ' '), 'class' => 'hms-page-head--booking'])
+@php
+    $site = App\Models\SiteSetting::current();
+    $first = \Illuminate\Support\Str::before(Auth::user()->name, ' ') ?: Auth::user()->name;
+    $waDigits = $site->whatsappDigits();
+    $wa = $waDigits
+        ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode('Hello, I would like to ask about a stay at ' . $site->name . '.')
+        : null;
+@endphp
+
+@include('frontend.body.page_head', [
+    'kicker' => $site->name,
+    'title' => 'Your stays, ' . $first,
+    'lead' => $summary['total']
+        ? $summary['total'] . ' booking' . ($summary['total'] === 1 ? '' : 's') . ' · ' . $summary['upcoming'] . ' upcoming'
+        : 'Book a room, then manage your stays here.',
+    'class' => 'hms-page-head--booking',
+])
 
 <div class="pt-100 pb-70">
     <div class="container">
@@ -12,39 +28,59 @@
             </div>
 
             <div class="col-lg-9">
-                <div class="row g-4 mb-4">
-                    <div class="col-md-4">
-                        <div class="hms-kpi"><i class="bx bx-calendar"></i><div><strong>{{ $totalBookings }}</strong><span>Total bookings</span></div></div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="hms-kpi"><i class="bx bx-time-five"></i><div><strong>{{ $pendingBookings }}</strong><span>Pending</span></div></div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="hms-kpi"><i class="bx bx-check-circle"></i><div><strong>{{ $completedBookings }}</strong><span>Confirmed</span></div></div>
-                    </div>
-                </div>
-
                 @if ($nextStay)
-                    <div class="hms-card">
-                        <h3>Your next stay</h3>
-                        <div class="row align-items-center g-3">
-                            <div class="col-md-7">
-                                <h4 class="mb-1">{{ $nextStay->room->type->name ?? 'Room' }}</h4>
+                    @php($roomName = $nextStay->room?->type?->name ?? 'Room')
+                    @php($roomImg = $nextStay->room?->image ? url('upload/roomimg/' . $nextStay->room->image) : null)
+                    <div class="hms-card hms-next-stay mb-4">
+                        <div class="hms-next-stay__brand">
+                            <img src="{{ $site->logo_url }}" alt="{{ $site->name }}">
+                            <span>Next stay</span>
+                        </div>
+                        <div class="row align-items-center g-4">
+                            @if ($roomImg)
+                                <div class="col-md-4">
+                                    <img class="hms-next-stay__photo" src="{{ $roomImg }}" alt="{{ $roomName }}">
+                                </div>
+                            @endif
+                            <div class="{{ $roomImg ? 'col-md-8' : 'col-12' }}">
+                                <h3 class="mb-1">{{ $roomName }}</h3>
                                 <p class="text-muted mb-2">Booking #{{ $nextStay->code }} · {{ $nextStay->number_of_rooms }} room(s) · {{ $nextStay->persion }} guest(s)</p>
                                 @include('frontend.dashboard._booking_badges', ['item' => $nextStay])
-                            </div>
-                            <div class="col-md-5">
-                                <div class="hms-dates m-0">
-                                    <div><small>Check-in</small><strong>{{ \Carbon\Carbon::parse($nextStay->check_in)->format('D, d M') }}</strong></div>
-                                    <div><small>Check-out</small><strong>{{ \Carbon\Carbon::parse($nextStay->check_out)->format('D, d M') }}</strong></div>
+                                <div class="hms-dates mt-3 mb-3">
+                                    <div><small>Check-in</small><strong>{{ \Carbon\Carbon::parse($nextStay->check_in)->format('D, d M Y') }}</strong></div>
+                                    <div><small>Check-out</small><strong>{{ \Carbon\Carbon::parse($nextStay->check_out)->format('D, d M Y') }}</strong></div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="{{ route('user.invoice', $nextStay->id) }}" class="default-btn btn-bg-one border-radius-5">Invoice</a>
+                                    <a href="{{ route('user.booking') }}" class="default-btn btn-bg-two border-radius-5">All bookings</a>
+                                    @if ($nextStay->guestCanCancel())
+                                        <form method="POST" action="{{ route('user.booking.cancel', $nextStay->id) }}" class="d-inline"
+                                              onsubmit="return confirm('Cancel booking #{{ $nextStay->code }}?');">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                @else
+                    <div class="hms-card hms-empty hms-empty--brand mb-4">
+                        <img src="{{ $site->logo_url }}" alt="{{ $site->name }}" class="hms-empty__logo">
+                        <h3>No upcoming stay yet</h3>
+                        <p>Browse rooms, pick your dates, and confirm online. Pay with Paynow, EcoCash, or cash on arrival.</p>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+                            <a href="{{ route('froom.all') }}" class="default-btn btn-bg-one border-radius-5">Browse rooms</a>
+                            @if ($wa)
+                                <a href="{{ $wa }}" class="default-btn btn-bg-two border-radius-5" target="_blank" rel="noopener">WhatsApp</a>
+                            @endif
+                            <a href="{{ route('contact.us') }}" class="btn btn-sm btn-outline-dark">Contact</a>
                         </div>
                     </div>
                 @endif
 
                 <div class="hms-card">
-                    <h3 class="d-flex justify-content-between align-items-center">
+                    <h3 class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                         Recent bookings
                         <a href="{{ route('user.booking') }}" class="fs-6">View all</a>
                     </h3>

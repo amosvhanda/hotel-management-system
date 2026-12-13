@@ -2,14 +2,17 @@
 
 namespace Database\Seeders;
 
+use App\Models\Booking;
 use App\Models\Gallery;
+use App\Models\Room;
 use App\Models\SiteSetting;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
  * Keeps the live demo branded as Sync Code Hotel with the same contact details
- * as Sync Code Enterprise. Safe to run on every deploy — only name, contact,
- * meta and logo/favicon are updated; rooms and other demo content are left alone.
+ * as Sync Code Enterprise. Safe to run on every deploy — name, contact, meta,
+ * logo, and a sample upcoming booking for the demo guest.
  */
 class SyncCodeHotelBrandingSeeder extends Seeder
 {
@@ -55,9 +58,67 @@ class SyncCodeHotelBrandingSeeder extends Seeder
         $site->save();
         SiteSetting::flushCurrent();
 
-        // Older demo captions used the fictional Mopane street address.
         Gallery::query()
             ->where('caption', 'like', '%Samora Machel%')
             ->update(['caption' => 'The lobby at Sync Code Hotel']);
+
+        $this->ensureDemoGuestBooking();
+    }
+
+    /** One upcoming cash booking for the public demo guest so /dashboard is not empty. */
+    private function ensureDemoGuestBooking(): void
+    {
+        $email = (string) config('demo.guest_email', 'guest@'.config('app.domain'));
+        $guest = User::where('email', $email)->first();
+        $room = Room::with('type')->where('status', 1)->orderBy('id')->first();
+
+        if (! $guest || ! $room) {
+            return;
+        }
+
+        $hasUpcoming = Booking::query()
+            ->where('user_id', $guest->id)
+            ->where('status', '!=', Booking::STATUS_CANCELLED)
+            ->whereDate('check_out', '>=', today())
+            ->whereHas('room')
+            ->exists();
+
+        if ($hasUpcoming) {
+            return;
+        }
+
+        $checkIn = now()->addDays(5)->toDateString();
+        $checkOut = now()->addDays(7)->toDateString();
+        $nights = Booking::stayNights($checkIn, $checkOut);
+        $price = (float) ($room->price ?: 65);
+        $discount = (float) ($room->discount ?: 0);
+        $subtotal = $price * $nights;
+        $total = max(0, $subtotal - ($subtotal * $discount / 100));
+
+        $booking = Booking::create([
+            'rooms_id' => $room->id,
+            'user_id' => $guest->id,
+            'check_in' => $checkIn,
+            'check_out' => $checkOut,
+            'persion' => 1,
+            'number_of_rooms' => 1,
+            'total_night' => $nights,
+            'actual_price' => $price,
+            'subtotal' => $subtotal,
+            'discount' => $discount,
+            'total_price' => round($total, 2),
+            'payment_method' => 'COD',
+            'transation_id' => '',
+            'payment_status' => 0,
+            'name' => $guest->name,
+            'email' => $guest->email,
+            'phone' => $guest->phone ?: '+263 775 021912',
+            'country' => 'Zimbabwe',
+            'state' => 'Harare',
+            'address' => 'Harare, Zimbabwe',
+            'code' => Booking::generateCode(),
+            'status' => Booking::STATUS_PENDING,
+        ]);
+        $booking->syncBookedDates();
     }
 }

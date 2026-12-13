@@ -712,8 +712,8 @@ html.theme-dark .hms-status .icon.bad { background: #3a1f1a; color: #e09a8c; }
 
 .service-details-area, .hms-page-head--booking + div { padding-top: 48px !important; background: var(--hms-paper); }
 
-/* Side menu */
-.hms-account-head img { border: 0; box-shadow: 0 0 0 1px var(--hms-line), 0 0 0 5px var(--hms-soft); }
+/* Side menu — brand logo leads, not a placeholder avatar */
+.hms-account-logo { max-height: 48px; }
 .hms-account-head h4 { font-family: var(--hms-display); font-size: 24px; font-weight: 400; }
 .hms-account-nav li a {
     color: var(--hms-ink);
@@ -722,24 +722,12 @@ html.theme-dark .hms-status .icon.bad { background: #3a1f1a; color: #e09a8c; }
     border-left: 2px solid transparent;
     transition: background-color .2s var(--hms-ease), border-color .2s var(--hms-ease);
 }
-.hms-account-nav li a i { color: var(--hms-leaf); }
 .hms-account-nav li a:hover { background: var(--hms-soft); color: var(--hms-ink); }
 .hms-account-nav li a.active { background: var(--hms-soft); color: var(--hms-canopy); border-left-color: var(--hms-canopy); font-weight: 600; }
 html.theme-dark .hms-account-nav li a.active { color: var(--hms-brand-dark); border-left-color: var(--hms-brand); }
 
-/* Overview figures: numbers in the display face, no icon tiles */
-.hms-kpi {
-    background: #fbfbf6;
-    border: 1px solid var(--hms-line);
-    border-radius: var(--hms-radius);
-    box-shadow: none;
-    padding: 24px 26px;
-    gap: 18px;
-}
-.hms-kpi i { width: 48px; height: 48px; border-radius: 50%; background: var(--hms-soft); color: var(--hms-leaf); font-size: 24px; }
-.hms-kpi strong { font-family: var(--hms-display); font-size: 40px; font-weight: 300; letter-spacing: -0.02em; }
-.hms-kpi span { color: var(--hms-muted); font-size: 14.5px; }
-html.theme-dark .hms-kpi { background: #121d16; }
+.hms-empty--brand h3 { font-family: var(--hms-display); font-weight: 400; }
+.hms-next-stay__brand span { font-family: var(--hms-sans, inherit); }
 
 /* Booking table */
 .hms-table th {
@@ -792,8 +780,9 @@ html.theme-dark .service-details-area .form-control { background: #0e1711; }
     .hms-account-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
     .hms-account-nav li a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
     .hms-account-nav li a.active { border-bottom-color: var(--hms-canopy); }
-    .hms-account-head { display: none; }
-    .hms-kpi strong { font-size: 32px; }
+    .hms-account-head { display: flex; flex-direction: column; align-items: center; border-bottom: 0; padding-bottom: 8px; margin-bottom: 8px; }
+    .hms-account-head h4, .hms-account-head p, .hms-account-avatar { display: none; }
+    .hms-account-logo { max-height: 40px; margin-bottom: 0; }
 }
 
 /* ==========================================================================
