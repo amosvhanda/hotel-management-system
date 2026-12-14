@@ -61,10 +61,13 @@ class GuestCommunicationTest extends TestCase
     {
         $room = $this->makeRoom(3);
         $guest = User::factory()->create();
-        $in2days = $this->makeBooking($room, $guest, $this->date(2), $this->date(4), ['email' => 'soon@guest.test']);
-        $today = $this->makeBooking($room, $guest, $this->date(0), $this->date(2), ['email' => 'today@guest.test']);
-        $left = $this->makeBooking($room, $guest, $this->date(-3), $this->date(-1), ['email' => 'left@guest.test']);
-        $cancelled = $this->makeBooking($room, $guest, $this->date(2), $this->date(3), ['email' => 'no@guest.test', 'status' => Booking::STATUS_CANCELLED]);
+        $confirmed = ['status' => Booking::STATUS_COMPLETE];
+        $this->makeBooking($room, $guest, $this->date(2), $this->date(4), ['email' => 'soon@guest.test'] + $confirmed);
+        $this->makeBooking($room, $guest, $this->date(0), $this->date(2), ['email' => 'today@guest.test'] + $confirmed);
+        $this->makeBooking($room, $guest, $this->date(-3), $this->date(-1), ['email' => 'left@guest.test'] + $confirmed);
+        $this->makeBooking($room, $guest, $this->date(2), $this->date(3), ['email' => 'no@guest.test', 'status' => Booking::STATUS_CANCELLED]);
+        // Pending must never get journey emails
+        $this->makeBooking($room, $guest, $this->date(0), $this->date(1), ['email' => 'pending@guest.test', 'status' => Booking::STATUS_PENDING]);
 
         $this->travelTo(now()->setTime(6, 0));
         $this->artisan('guests:send-messages')->assertSuccessful();
@@ -78,13 +81,14 @@ class GuestCommunicationTest extends TestCase
         $this->sentWith('Welcome to', 'today@guest.test');
         $this->sentWith('How was your stay', 'left@guest.test');
         Mail::assertNotSent(GuestMessageMail::class, fn ($m) => $m->hasTo('no@guest.test'));
+        Mail::assertNotSent(GuestMessageMail::class, fn ($m) => $m->hasTo('pending@guest.test'));
         Mail::assertSent(GuestMessageMail::class, 3);
     }
 
     public function test_no_review_request_if_already_reviewed(): void
     {
         $guest = User::factory()->create();
-        $b = $this->makeBooking($this->makeRoom(1), $guest, $this->date(-3), $this->date(-1));
+        $b = $this->makeBooking($this->makeRoom(1), $guest, $this->date(-3), $this->date(-1), ['status' => Booking::STATUS_COMPLETE]);
         Review::create(['booking_id' => $b->id, 'user_id' => $guest->id, 'rooms_id' => $b->rooms_id, 'rating' => 5, 'comment' => 'Great stay overall']);
 
         $this->travelTo(now()->setTime(11, 0));
@@ -107,8 +111,8 @@ class GuestCommunicationTest extends TestCase
 
         $guest = User::factory()->create();
         $room = $this->makeRoom(2, ['type' => 'Twin Room']);
-        $this->makeBooking($room, $guest, $this->date(2), $this->date(3), ['name' => 'Nyasha Chirwa', 'email' => 'n@guest.test']);
-        $this->makeBooking($room, $guest, $this->date(0), $this->date(1), ['email' => 'off@guest.test']);
+        $this->makeBooking($room, $guest, $this->date(2), $this->date(3), ['name' => 'Nyasha Chirwa', 'email' => 'n@guest.test', 'status' => Booking::STATUS_COMPLETE]);
+        $this->makeBooking($room, $guest, $this->date(0), $this->date(1), ['email' => 'off@guest.test', 'status' => Booking::STATUS_COMPLETE]);
 
         $this->travelTo(now()->setTime(12, 0));
         $this->artisan('guests:send-messages');

@@ -17,6 +17,9 @@ class Kernel extends ConsoleKernel
 
         // Free rooms blocked by abandoned Paynow / EcoCash checkouts (default 30 min hold).
         $schedule->command('bookings:release-expired-holds')->everyFiveMinutes()->withoutOverlapping();
+
+        // Cancel unpaid Pending bookings whose stay already ended.
+        $schedule->command('bookings:expire-stale-pending')->hourly()->withoutOverlapping();
     }
 
     /**

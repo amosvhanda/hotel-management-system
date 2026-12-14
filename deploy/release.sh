@@ -39,6 +39,15 @@ for key in PAYNOW_INTEGRATION_ID PAYNOW_INTEGRATION_KEY PAYNOW_AUTH_EMAIL; do
   fi
 done
 
+# SMTP from GitHub Actions secrets (optional — falls back to existing .env / Admin SMTP).
+for key in MAIL_MAILER MAIL_HOST MAIL_PORT MAIL_USERNAME MAIL_PASSWORD MAIL_ENCRYPTION MAIL_FROM_ADDRESS MAIL_FROM_NAME; do
+  val="${!key:-}"
+  if [ -n "$val" ]; then
+    env_set "$key" "$val"
+    echo "    ${key} set from deploy secrets"
+  fi
+done
+
 echo "==> Updating stack in place (same names: mysql/app/nginx/scheduler)"
 # Rebuild changed images; recreate only containers whose config/image changed.
 # Do not force-recreate healthy unchanged services.

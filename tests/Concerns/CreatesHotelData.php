@@ -41,7 +41,7 @@ trait CreatesHotelData
 
     protected function makeBooking(Room $room, User $user, string $checkIn, string $checkOut, array $attrs = []): Booking
     {
-        $booking = Booking::create(array_merge([
+        $defaults = [
             'rooms_id' => $room->id, 'user_id' => $user->id,
             'check_in' => $checkIn, 'check_out' => $checkOut,
             'persion' => 2, 'number_of_rooms' => 1, 'total_night' => 2,
@@ -49,8 +49,13 @@ trait CreatesHotelData
             'payment_method' => 'COD', 'transation_id' => '', 'payment_status' => 0,
             'name' => 'Farai Mutasa', 'email' => 'farai@example.com', 'phone' => '0771234567',
             'country' => 'Zimbabwe', 'state' => 'Harare', 'address' => 'Borrowdale',
-            'code' => Booking::generateCode(), 'status' => 0,
-        ], $attrs));
+            'code' => Booking::generateCode(), 'status' => 0, 'paid_at' => null,
+        ];
+        $merged = array_merge($defaults, $attrs);
+        if ((int) ($merged['payment_status'] ?? 0) === 1 && empty($merged['paid_at'])) {
+            $merged['paid_at'] = now();
+        }
+        $booking = Booking::create($merged);
         $booking->syncBookedDates();
 
         return $booking;

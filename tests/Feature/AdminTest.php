@@ -46,13 +46,25 @@ class AdminTest extends TestCase
         $admin = $this->superAdmin();
         $booking = $this->makeBooking($this->makeRoom(1), User::factory()->create(), $this->date(5), $this->date(7));
 
-        $this->actingAs($admin)->post('/update/booking/status/' . $booking->id, ['payment_status' => 1, 'status' => 1])
+        // Future COD stay: confirm without marking Paid (cash only at check-in).
+        $this->actingAs($admin)->post('/update/booking/status/' . $booking->id, ['payment_status' => 0, 'status' => 1])
             ->assertRedirect()->assertSessionHas('alert-type', 'success');
-        $this->actingAs($admin)->post('/update/booking/status/' . $booking->id, ['payment_status' => 1, 'status' => 1]);
+        $this->actingAs($admin)->post('/update/booking/status/' . $booking->id, ['payment_status' => 0, 'status' => 1]);
 
         $this->assertEquals(1, $booking->refresh()->status);
         Mail::assertSent(GuestMessageMail::class, fn ($m) => str_contains($m->subjectLine, "is confirmed") && $m->hasTo($booking->email));
         Mail::assertSent(GuestMessageMail::class, 1);
+    }
+
+    public function test_cash_cannot_be_marked_paid_before_check_in(): void
+    {
+        $admin = $this->superAdmin();
+        $booking = $this->makeBooking($this->makeRoom(1), User::factory()->create(), $this->date(5), $this->date(7));
+
+        $this->actingAs($admin)->post('/update/booking/status/' . $booking->id, ['payment_status' => 1, 'status' => 1])
+            ->assertSessionHas('alert-type', 'error');
+        $this->assertSame(0, (int) $booking->refresh()->payment_status);
+        $this->assertNull($booking->paid_at);
     }
 
     public function test_email_failure_does_not_break_the_update(): void

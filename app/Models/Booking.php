@@ -15,11 +15,35 @@ class Booking extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'paid_at' => 'datetime',
+    ];
+
     // status: 0 = pending, 1 = complete/confirmed, 2 = cancelled
     // payment_status: 0 = unpaid, 1 = paid
     public const STATUS_PENDING = 0;
     public const STATUS_COMPLETE = 1;
     public const STATUS_CANCELLED = 2;
+
+    /** Mark paid and stamp paid_at (idempotent if already paid). */
+    public function markPaid(): void
+    {
+        $attrs = ['payment_status' => 1];
+        if (! $this->paid_at) {
+            $attrs['paid_at'] = now();
+        }
+        $this->update($attrs);
+    }
+
+    /** Cash on arrival may only be marked Paid once the stay has started (check-in day or later). */
+    public function cashMayBeMarkedPaid(): bool
+    {
+        if ($this->payment_method !== 'COD') {
+            return true;
+        }
+
+        return Carbon::parse($this->check_in)->startOfDay()->lte(today());
+    }
 
     /** Bookings that still count: everything except cancelled. */
     public function scopeActive($query)

@@ -9,7 +9,7 @@
     foreach ($editData->auditLogs()->with('user')->limit(50)->get() as $a) {
         $fields = collect($a->changes ?? [])->except(['id'])->map(fn ($v, $k) => $k . ': ' . (is_array($v) ? (json_encode($v[0]) . ' → ' . json_encode($v[1])) : json_encode($v)))->take(6)->implode(' · ');
         $events->push(['at' => $a->created_at, 'icon' => 'bx-history',
-            'text' => ($a->description ?: ucfirst($a->event)) . ' by ' . ($a->user->name ?? 'system/guest'),
+            'text' => ($a->description ?: ucfirst($a->event)) . ' by ' . ($a->user->name ?? (app()->runningInConsole() || blank($a->ip) ? 'System' : 'Guest')),
             'tone' => 'secondary', 'note' => $a->event === 'created' ? '' : $fields]);
     }
     $events = $events->sortByDesc('at')->values();

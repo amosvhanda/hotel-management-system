@@ -68,12 +68,16 @@ class User extends Authenticatable
         }
     }// End Method
 
-
-
-
-
-
-
-
-
+    /** Staff who should get in-app booking notifications (role column and/or Spatie roles). */
+    public static function adminsForNotifications()
+    {
+        return static::query()
+            ->where(function ($q) {
+                $q->where('role', 'admin')
+                    ->orWhereHas('roles', fn ($r) => $r->whereIn('name', ['Super Admin', 'Admin', 'admin']));
+            })
+            ->get()
+            ->unique('id')
+            ->values();
+    }
 }

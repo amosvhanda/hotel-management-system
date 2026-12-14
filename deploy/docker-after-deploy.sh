@@ -42,6 +42,14 @@ echo "Database connection OK\n";
 
 php artisan migrate --force
 
+# Apply MAIL_* from .env into Admin → Email (SMTP).
+# Force when MAIL_HOST is a real remote host so deploy secrets always win.
+if grep -qE '^MAIL_HOST=(smtp\.|mail\.)' .env 2>/dev/null; then
+  php artisan smtp:apply-env --force || echo "WARNING: smtp:apply-env failed" >&2
+else
+  php artisan smtp:apply-env || echo "WARNING: smtp:apply-env skipped" >&2
+fi
+
 # Logins on our domain: moves admin@gmail.com / user@gmail.com to
 # ADMIN_EMAIL and guest@<DOMAIN>. Safe every deploy.
 php artisan db:seed --class=UsersTableSeeder --force || echo "WARNING: could not update starter logins" >&2

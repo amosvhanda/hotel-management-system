@@ -23,26 +23,43 @@ class AdminController extends Controller
             ->whereDate('check_out', '>', $today)
             ->sum('number_of_rooms');
 
-        $revenueMonth = (float) Booking::active()->where('payment_status', 1)->where('created_at', '>=', $monthStart)->sum('total_price');
-        $revenueLast = (float) Booking::active()->where('payment_status', 1)
-            ->where('created_at', '>=', $lastMonthStart)->where('created_at', '<', $monthStart)->sum('total_price');
+        $paidScope = fn ($q) => $q->where('payment_status', 1);
+        $paidAtMonth = fn ($q, $from, $to = null) => $paidScope($q)
+            ->where(function ($q) use ($from, $to) {
+                $q->where(function ($q) use ($from, $to) {
+                    $q->whereNotNull('paid_at')->where('paid_at', '>=', $from);
+                    if ($to) {
+                        $q->where('paid_at', '<', $to);
+                    }
+                })->orWhere(function ($q) use ($from, $to) {
+                    // Legacy rows without paid_at
+                    $q->whereNull('paid_at')->where('created_at', '>=', $from);
+                    if ($to) {
+                        $q->where('created_at', '<', $to);
+                    }
+                });
+            });
 
-        // Room-nights sold by paid bookings made this month, for ADR / RevPAR
-        $paidMonth = Booking::active()->where('payment_status', 1)->where('created_at', '>=', $monthStart)
-            ->get(['number_of_rooms', 'total_night']);
+        $revenueMonth = (float) $paidAtMonth(Booking::active(), $monthStart)->sum('total_price');
+        $revenueLast = (float) $paidAtMonth(Booking::active(), $lastMonthStart, $monthStart)->sum('total_price');
+
+        // Room-nights sold by bookings paid this month, for ADR / RevPAR
+        $paidMonth = $paidAtMonth(Booking::active(), $monthStart)->get(['number_of_rooms', 'total_night']);
         $roomNights = $paidMonth->sum(fn ($b) => max(1, (int) $b->number_of_rooms) * max(1, (int) $b->total_night));
         $daysSoFar = max(1, $today->day);
 
         $stats = [
             'total_bookings'   => Booking::count(),
-            'pending_bookings' => Booking::active()->where('status', Booking::STATUS_PENDING)->count(),
+            'pending_bookings' => Booking::active()->where('status', Booking::STATUS_PENDING)
+                ->whereDate('check_in', '>=', $today)->count(),
             'arrivals_today'   => Booking::active()->whereDate('check_in', $today)->count(),
             'departures_today' => Booking::active()->whereDate('check_out', $today)->count(),
             'revenue_month'    => $revenueMonth,
             'revenue_last'     => $revenueLast,
             'revenue_change'   => $revenueLast > 0 ? round(($revenueMonth - $revenueLast) / $revenueLast * 100) : null,
             'revenue_total'    => Booking::active()->where('payment_status', 1)->sum('total_price'),
-            'unpaid_amount'    => Booking::active()->where('payment_status', 0)->whereDate('check_out', '>=', $today)->sum('total_price'),
+            // Due on upcoming / current stays (not past check-outs)
+            'unpaid_amount'    => Booking::active()->where('payment_status', 0)->whereDate('check_in', '>=', $today)->sum('total_price'),
             'bookings_today'   => Booking::active()->whereDate('created_at', $today)->count(),
             'total_rooms'      => $totalRooms,
             'occupied_today'   => (int) $occupiedToday,
@@ -51,16 +68,21 @@ class AdminController extends Controller
             'revpar'           => $totalRooms ? round($revenueMonth / ($totalRooms * $daysSoFar), 2) : 0,
         ];
 
-        // Last 12 months: bookings and paid revenue per month
+        // Last 12 months: bookings created and revenue by paid_at (or created_at fallback)
         $months = collect(range(11, 0))->map(fn ($i) => $today->copy()->startOfMonth()->subMonths($i));
-        $rows = Booking::active()->where('created_at', '>=', $months->first())
-            ->get(['created_at', 'total_price', 'payment_status'])
-            ->groupBy(fn ($b) => $b->created_at->format('Y-m'));
+        $createdRows = Booking::active()->where('created_at', '>=', $months->first())
+            ->get(['created_at', 'total_price', 'payment_status', 'paid_at']);
+        $byCreated = $createdRows->groupBy(fn ($b) => $b->created_at->format('Y-m'));
+        $byPaid = $createdRows->filter(fn ($b) => (int) $b->payment_status === 1)->groupBy(function ($b) {
+            $at = $b->paid_at ?? $b->created_at;
+
+            return \Carbon\Carbon::parse($at)->format('Y-m');
+        });
 
         $chart = [
             'labels'   => $months->map->format('M Y')->values(),
-            'bookings' => $months->map(fn ($m) => isset($rows[$m->format('Y-m')]) ? $rows[$m->format('Y-m')]->count() : 0)->values(),
-            'revenue'  => $months->map(fn ($m) => isset($rows[$m->format('Y-m')]) ? round($rows[$m->format('Y-m')]->where('payment_status', 1)->sum('total_price'), 2) : 0)->values(),
+            'bookings' => $months->map(fn ($m) => isset($byCreated[$m->format('Y-m')]) ? $byCreated[$m->format('Y-m')]->count() : 0)->values(),
+            'revenue'  => $months->map(fn ($m) => isset($byPaid[$m->format('Y-m')]) ? round($byPaid[$m->format('Y-m')]->sum('total_price'), 2) : 0)->values(),
         ];
 
         // Next 14 nights: rooms taken per night
@@ -91,9 +113,10 @@ class AdminController extends Controller
             ->map(fn ($g, $name) => ['name' => $name, 'count' => $g->count(), 'revenue' => (float) $g->sum('total_price')])
             ->sortByDesc('revenue')->values();
 
-        // Work that needs a person today
+        // Work that needs a person today (exclude past stale pendings)
         $attention = [
-            'pending'   => Booking::active()->with('room.type')->where('status', Booking::STATUS_PENDING)->latest('id')->limit(5)->get(),
+            'pending'   => Booking::active()->with('room.type')->where('status', Booking::STATUS_PENDING)
+                ->whereDate('check_in', '>=', $today)->latest('id')->limit(5)->get(),
             'unpaid_soon' => Booking::active()->with('room.type')->where('payment_status', 0)
                 ->whereDate('check_in', '>=', $today)->whereDate('check_in', '<=', $today->copy()->addDays(3))
                 ->orderBy('check_in')->limit(5)->get(),

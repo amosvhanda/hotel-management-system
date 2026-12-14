@@ -78,9 +78,9 @@
             <div class="hms-stat-card">
                 <div class="hms-stat-icon bg-warning-subtle text-warning"><i class="bx bx-time-five"></i></div>
                 <div>
-                    <p>To collect</p>
+                    <p>Due (upcoming stays)</p>
                     <h3>{{ $money0($stats['unpaid_amount']) }}</h3>
-                    <small>{{ $stats['pending_bookings'] }} booking(s) awaiting confirmation</small>
+                    <small>{{ $stats['pending_bookings'] }} upcoming booking(s) awaiting confirmation</small>
                 </div>
             </div>
         </div>

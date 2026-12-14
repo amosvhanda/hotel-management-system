@@ -134,6 +134,12 @@
                                     <option value="0" @selected((int) $editData->payment_status === 0)>Unpaid</option>
                                     <option value="1" @selected((int) $editData->payment_status === 1)>Paid</option>
                                 </select>
+                                @if ($editData->payment_method === 'COD')
+                                    <div class="form-text">Cash on arrival: mark Paid on check-in day or later only.</div>
+                                @endif
+                                @if ($editData->paid_at)
+                                    <div class="form-text">Paid at {{ $editData->paid_at->format('d M Y H:i') }}</div>
+                                @endif
                             </div>
                             <div class="col-md-5">
                                 <label class="form-label" for="booking_status">Booking status</label>
@@ -171,6 +177,10 @@
                         <div class="mb-3">
                             <label class="form-label" for="number_of_rooms">Number of rooms</label>
                             <input type="number" required name="number_of_rooms" id="number_of_rooms" class="form-control" value="{{ $editData->number_of_rooms }}" min="1">
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" class="form-check-input" name="allow_past_dates" id="allow_past_dates" value="1" @checked(old('allow_past_dates'))>
+                            <label class="form-check-label" for="allow_past_dates">Allow past check-in dates</label>
                         </div>
                         <input type="hidden" name="available_room" id="available_room">
                         <p class="mb-3">Availability: <strong class="text-success availability">—</strong></p>

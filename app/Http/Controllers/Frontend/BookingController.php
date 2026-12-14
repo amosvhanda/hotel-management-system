@@ -285,9 +285,20 @@ class BookingController extends Controller
         $booking = Booking::findOrFail($id);
         $wasConfirmed = (int) $booking->status === Booking::STATUS_COMPLETE;
         $newStatus = (int) $request->status;
+        $wantPaid = (int) $request->payment_status === 1;
+
+        if ($wantPaid && ! $booking->cashMayBeMarkedPaid()) {
+            return back()->with($this->alert(
+                'Cash on arrival can only be marked Paid on check-in day or later. Leave it Unpaid until the guest arrives.',
+                'error'
+            ));
+        }
 
         if ($newStatus === Booking::STATUS_CANCELLED) {
-            $booking->update(['payment_status' => $request->payment_status]);
+            $booking->update([
+                'payment_status' => $request->payment_status,
+                'paid_at'        => $wantPaid ? ($booking->paid_at ?? now()) : null,
+            ]);
             if (! $booking->isCancelled()) {
                 $booking->cancelAndRelease();
                 app(\App\Services\GuestMessenger::class)->send($booking, 'booking_cancelled');
@@ -305,10 +316,17 @@ class BookingController extends Controller
             $booking->syncBookedDates();
         }
 
-        $booking->update([
-            'payment_status' => $request->payment_status,
+        $payload = [
+            'payment_status' => $wantPaid ? 1 : 0,
             'status'         => $newStatus,
-        ]);
+        ];
+        if ($wantPaid) {
+            $payload['paid_at'] = $booking->paid_at ?? now();
+        } elseif ((int) $booking->payment_status === 1) {
+            $payload['paid_at'] = null;
+        }
+
+        $booking->update($payload);
 
         $message = 'Booking updated successfully.';
         $type = 'success';
@@ -333,14 +351,22 @@ class BookingController extends Controller
     public function UpdateBooking(Request $request, $id)
     {
         $request->validate([
-            'check_in'        => 'required|date',
-            'check_out'       => 'required|date|after:check_in',
-            'number_of_rooms' => 'required|integer|min:1',
+            'check_in'         => 'required|date',
+            'check_out'        => 'required|date|after:check_in',
+            'number_of_rooms'  => 'required|integer|min:1',
+            'allow_past_dates' => 'nullable|boolean',
         ]);
 
         $booking = Booking::with('room')->findOrFail($id);
         $checkIn = Carbon::parse($request->check_in)->format('Y-m-d');
         $checkOut = Carbon::parse($request->check_out)->format('Y-m-d');
+
+        if (Carbon::parse($checkIn)->lt(today()) && ! $request->boolean('allow_past_dates')) {
+            return back()->withInput()->with($this->alert(
+                'Check-in is in the past. Tick “Allow past dates” if you really mean to save this, or pick future dates.',
+                'error'
+            ));
+        }
 
         $available = Booking::availableRooms($booking->rooms_id, $checkIn, $checkOut, $booking->id);
 
@@ -450,7 +476,13 @@ class BookingController extends Controller
     public function notifyAdmins(Booking $booking): void
     {
         try {
-            Notification::send(User::where('role', 'admin')->get(), new BookingComplete($booking));
+            $admins = User::adminsForNotifications();
+            if ($admins->isEmpty()) {
+                Log::warning('Admin booking notification skipped — no admin users', ['booking' => $booking->id]);
+
+                return;
+            }
+            Notification::send($admins, new BookingComplete($booking));
         } catch (\Throwable $e) {
             Log::warning('Admin booking notification failed', ['booking' => $booking->id, 'error' => $e->getMessage()]);
         }

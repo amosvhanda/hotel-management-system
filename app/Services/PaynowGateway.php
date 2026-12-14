@@ -115,11 +115,15 @@ class PaynowGateway
             $paid = false;
         }
 
-        $booking->update([
+        $attrs = [
             'paynow_status'  => $status,
             'payment_status' => $paid ? 1 : $booking->payment_status,
             'transation_id'  => $paynowRef ?: $booking->transation_id,
-        ]);
+        ];
+        if ($paid && ! $alreadyPaid) {
+            $attrs['paid_at'] = now();
+        }
+        $booking->update($attrs);
 
         if ($paid && ! $alreadyPaid) {
             app(\App\Http\Controllers\Frontend\BookingController::class)->notifyAdmins($booking);
