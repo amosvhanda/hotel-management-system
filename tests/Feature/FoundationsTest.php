@@ -27,7 +27,8 @@ class FoundationsTest extends TestCase
         $admin = $this->superAdmin();
         $booking = $this->makeBooking($this->makeRoom(1), User::factory()->create(), $this->date(5), $this->date(7));
 
-        $this->actingAs($admin)->post(route('update.booking.status', $booking->id), ['payment_status' => 1, 'status' => 1]);
+        // Future COD: confirm unpaid — cash Paid only allowed on check-in day.
+        $this->actingAs($admin)->post(route('update.booking.status', $booking->id), ['payment_status' => 0, 'status' => 1]);
 
         $log = AuditLog::where('subject_type', $booking->getMorphClass())->where('subject_id', $booking->id)->where('event', 'updated')->latest('id')->first();
         $this->assertNotNull($log);
