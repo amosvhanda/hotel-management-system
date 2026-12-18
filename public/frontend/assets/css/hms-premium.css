@@ -162,6 +162,16 @@ html.theme-dark .top-header .hms-topline {
 }
 html.theme-dark .top-header .header-right ul li i { color: var(--hms-sand) !important; }
 
+/* ---------- Logo swap (light: logo-one, dark: logo-two) ----------
+   Lives in this render-blocking sheet so a deferred stylesheet can never
+   show both logos at once. */
+.navbar-brand .logo-two,
+.mobile-nav .logo .logo-two { display: none; }
+html.theme-dark .navbar-brand .logo-one,
+html.theme-dark .mobile-nav .logo .logo-one { display: none; }
+html.theme-dark .navbar-brand .logo-two,
+html.theme-dark .mobile-nav .logo .logo-two { display: inline-block; }
+
 /* ---------- Navigation ---------- */
 .main-nav,
 .sticky-nav .main-nav {
