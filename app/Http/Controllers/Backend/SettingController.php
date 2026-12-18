@@ -23,6 +23,9 @@ class SettingController extends Controller
             'mailer', 'host', 'port', 'username', 'password', 'encryption', 'from_address'
         ]));
 
+        \App\Providers\AppServiceProvider::flushSmtpCache();
+        \App\Providers\AppServiceProvider::applySmtpSettings();
+
         return back()->with([
             'message' => 'SMTP settings updated successfully',
             'alert-type' => 'success'

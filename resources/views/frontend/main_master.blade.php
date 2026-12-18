@@ -17,18 +17,18 @@
             <link rel="preload" as="image" href="{{ $site->heroImageUrl() }}" fetchpriority="high">
         @endif
 
-        {{-- Critical CSS first — everything else deferred --}}
+        {{-- Critical CSS only — ThemeForest leftovers deferred so first paint is fast --}}
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/boxicons.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/responsive.css') }}">
-        <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=6">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms.css') }}?v=13">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-premium.css') }}?v=22">
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=3">
+        <link rel="stylesheet" href="{{ asset('hms-tokens.css') }}?v=7">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms.css') }}?v=14">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-premium.css') }}?v=23">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=4">
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-        {{-- Non-critical theme CSS — load without blocking first paint --}}
+        {{-- Non-critical — load without blocking first paint --}}
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/responsive.css') }}" media="print" onload="this.media='all'">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/animate.min.css') }}" media="print" onload="this.media='all'">
         <link rel="stylesheet" href="{{ asset('frontend/assets/fonts/flaticon.css') }}" media="print" onload="this.media='all'">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/magnific-popup.css') }}" media="print" onload="this.media='all'">
@@ -39,14 +39,11 @@
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/jquery-ui.css') }}" media="print" onload="this.media='all'">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/theme-dark.css') }}" media="print" onload="this.media='all'">
         <link rel="stylesheet" href="{{ asset('frontend/assets/css/toastr.css') }}" media="print" onload="this.media='all'">
-        {{-- Final chrome lock: must follow deferred theme sheets so the bar never flashes black --}}
-        <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=3" media="print" onload="this.media='all'">
         <noscript>
-            <link rel="stylesheet" href="{{ asset('frontend/assets/css/animate.min.css') }}">
-            <link rel="stylesheet" href="{{ asset('frontend/assets/css/owl.carousel.min.css') }}">
+            <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}">
+            <link rel="stylesheet" href="{{ asset('frontend/assets/css/responsive.css') }}">
             <link rel="stylesheet" href="{{ asset('frontend/assets/css/jquery-ui.css') }}">
             <link rel="stylesheet" href="{{ asset('frontend/assets/css/theme-dark.css') }}">
-            <link rel="stylesheet" href="{{ asset('frontend/assets/css/hms-mobile.css') }}?v=3">
         </noscript>
 
         @include('partials.theme-vars')
@@ -89,8 +86,8 @@
         @include('frontend.body.footer')
         <!-- Footer Area End -->
 
-        <script src="{{ asset('frontend/assets/js/jquery.min.js') }}"></script>
-        <script src="{{ asset('frontend/assets/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('frontend/assets/js/jquery.min.js') }}" defer></script>
+        <script src="{{ asset('frontend/assets/js/bootstrap.bundle.min.js') }}" defer></script>
         <script src="{{ asset('frontend/assets/js/jquery.magnific-popup.min.js') }}" defer></script>
         <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}" defer></script>
         <script src="{{ asset('frontend/assets/js/jquery.nice-select.min.js') }}" defer></script>
@@ -100,8 +97,8 @@
         <script src="{{ asset('frontend/assets/js/jquery.ajaxchimp.min.js') }}" defer></script>
         <script src="{{ asset('frontend/assets/js/form-validator.min.js') }}" defer></script>
         <script src="{{ asset('frontend/assets/js/contact-form-script.js') }}" defer></script>
-        <script src="{{ asset('frontend/assets/js/custom.js') }}?v=10"></script>
-        <script src="{{ asset('frontend/assets/js/hms-premium.js') }}?v=4" defer></script>
+        <script src="{{ asset('frontend/assets/js/custom.js') }}?v=11" defer></script>
+        <script src="{{ asset('frontend/assets/js/hms-premium.js') }}?v=5" defer></script>
         <script src="{{ asset('frontend/assets/js/toastr.min.js') }}" defer></script>
 
 <script>

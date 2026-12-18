@@ -43,6 +43,7 @@ class ApplySmtpFromEnv extends Command
             'from_address' => env('MAIL_FROM_ADDRESS') ?: $smtp->from_address,
         ])->save();
 
+        AppServiceProvider::flushSmtpCache();
         AppServiceProvider::applySmtpSettings();
         $this->info("SMTP applied: {$smtp->host}:{$smtp->port} from {$smtp->from_address}");
 

@@ -2,15 +2,16 @@
 
 namespace App\Providers;
 
-use App\Models\SiteSetting;
 use App\Models\SmtpSetting;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public const SMTP_CACHE_KEY = 'hotel.smtp_settings';
+
     public function register(): void
     {
         //
@@ -32,19 +33,20 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Use the SMTP details saved in Admin → Settings → SMTP, when they are filled in.
-     * Only the smtp mailer and the "from" address are overridden, so .env keeps working otherwise.
+     * Cached so every page load does not hit MySQL / information_schema.
      */
-    /** Public so the queue worker can re-read SMTP settings before each email (staff may change them any time). */
     public static function applySmtpSettings(): void
     {
         try {
-            if (! Schema::hasTable('smtp_settings')) {
-                return;
-            }
-
-            $smtp = SmtpSetting::orderBy('id')->first();
+            $smtp = Cache::remember(self::SMTP_CACHE_KEY, 3600, function () {
+                try {
+                    return SmtpSetting::query()->orderBy('id')->first();
+                } catch (\Throwable $e) {
+                    return null;
+                }
+            });
         } catch (\Throwable $e) {
-            return; // database not ready (e.g. during install)
+            return;
         }
 
         if (! $smtp || blank($smtp->host)) {
@@ -63,7 +65,12 @@ class AppServiceProvider extends ServiceProvider
 
         Config::set('mail.from', [
             'address' => $smtp->from_address ?: config('mail.from.address'),
-            'name'    => rescue(fn () => SiteSetting::current()->name, config('app.name'), false),
+            'name'    => config('app.name'),
         ]);
+    }
+
+    public static function flushSmtpCache(): void
+    {
+        Cache::forget(self::SMTP_CACHE_KEY);
     }
 }

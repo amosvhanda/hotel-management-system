@@ -106,7 +106,9 @@ class SiteSetting extends Model
     {
         if (static::$current === null) {
             try {
-                static::$current = static::query()->orderBy('id')->first() ?? new static();
+                static::$current = \Illuminate\Support\Facades\Cache::remember('hotel.site_setting', 300, function () {
+                    return static::query()->orderBy('id')->first() ?? new static();
+                });
             } catch (\Throwable $e) {
                 static::$current = new static();
             }
@@ -118,6 +120,11 @@ class SiteSetting extends Model
     public static function flushCurrent(): void
     {
         static::$current = null;
+        try {
+            \Illuminate\Support\Facades\Cache::forget('hotel.site_setting');
+        } catch (\Throwable $e) {
+            //
+        }
     }
 
     protected static function booted(): void

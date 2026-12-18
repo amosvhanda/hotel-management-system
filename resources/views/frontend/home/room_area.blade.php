@@ -1,6 +1,6 @@
 @php
     $site = $site ?? App\Models\SiteSetting::current();
-    $room = App\Models\Room::latest()->limit(4)->get();
+    $room = App\Models\Room::with('type')->latest()->limit(4)->get();
 @endphp
 @if ($room->isNotEmpty())
 <section class="hms-band hms-band--paper" id="rooms">
